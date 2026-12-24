@@ -1,0 +1,32 @@
+---
+title: "Giới thiệu"
+description: "Ứng dụng desktop native, nhanh, để làm việc với cơ sở dữ liệu."
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+Tsukori là ứng dụng desktop để xem, truy vấn và chỉnh sửa cơ sở dữ liệu trên Windows, macOS và Linux. Ứng dụng viết bằng Rust, không cần tài khoản và lưu mật khẩu trong keychain của hệ điều hành.
+
+<CardGrid>
+  <LinkCard title="Cài đặt" href="/vi/installation/" description="Các gói cài đặt và lần mở đầu tiên." />
+  <LinkCard title="Kết nối" href="/vi/connections/" description="Thêm database, TLS và SSH tunnel." />
+  <LinkCard title="Viết SQL" href="/vi/sql-editor/" description="Gợi ý, định dạng và kiểm tra khóa bảng." />
+  <LinkCard title="Sửa dữ liệu" href="/vi/data-grid/" description="Sửa ô và xem lại trước khi commit." />
+</CardGrid>
+
+## Cơ sở dữ liệu hỗ trợ
+
+Mỗi loại database là một plugin, bạn chỉ cài khi cần.
+
+| Database | Ghi chú |
+| --- | --- |
+| PostgreSQL | Gồm cả các dịch vụ dùng giao thức PostgreSQL |
+| SQLite | File `.db` và `.sqlite` trên máy |
+| MySQL | Gồm cả MariaDB |
+| SQL Server | Gồm cả Azure SQL |
+| ClickHouse | |
+| DuckDB | |
+| Redis | Gồm cả Valkey |
+| MongoDB | |
+
+Cần loại khác? Bạn có thể [viết plugin](/vi/plugins/overview/) bằng ngôn ngữ bất kỳ (tài liệu tiếng Anh).

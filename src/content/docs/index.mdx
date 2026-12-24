@@ -1,0 +1,32 @@
+---
+title: "Introduction"
+description: "A fast, native desktop workbench for your databases."
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+Tsukori is a desktop app for browsing, querying and editing databases on Windows, macOS and Linux. It is built with Rust, needs no account, and keeps your passwords in the operating system's keychain.
+
+<CardGrid>
+  <LinkCard title="Install" href="/installation/" description="Packages and first launch." />
+  <LinkCard title="Connect" href="/connections/" description="Add a database, TLS and SSH tunnels." />
+  <LinkCard title="Write SQL" href="/sql-editor/" description="Autocomplete, formatting and the lock linter." />
+  <LinkCard title="Edit data" href="/data-grid/" description="Change cells and review before you commit." />
+</CardGrid>
+
+## Supported databases
+
+Each engine is a plugin that you install when you need it.
+
+| Database | Notes |
+| --- | --- |
+| PostgreSQL | Includes hosted services that speak the PostgreSQL protocol |
+| SQLite | Local `.db` and `.sqlite` files |
+| MySQL | MariaDB too |
+| SQL Server | Azure SQL too |
+| ClickHouse | |
+| DuckDB | |
+| Redis | Valkey too |
+| MongoDB | |
+
+Need another engine? [Write a plugin](/plugins/overview/) in any language.

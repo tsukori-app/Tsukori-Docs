@@ -1,0 +1,48 @@
+---
+title: "Data grid"
+description: "Browse, edit, import and export table data."
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+Open a table from the explorer, or press `Ctrl+P` (`⌘P`) and type its name.
+
+## Filter and sort
+
+Type a condition in the `WHERE` box or an order in `ORDER BY`, then press `Ctrl+Enter` (`⌘↵`). Both boxes offer autocomplete.
+
+## Edit data
+
+<Steps>
+
+1. **Change cells**
+
+   Press `Enter` and type. Add a row with `Alt+Insert` (`⌘N`), or delete the selected rows with `Ctrl+Del` (`⌘⌫`).
+
+2. **Review**
+
+   Changed cells are highlighted. Open the preview to read the exact SQL.
+
+3. **Submit**
+
+   **Submit** runs the changes. **Discard** drops them.
+
+</Steps>
+
+The **Tx** switch decides when changes are saved: **Auto** commits each change at once, and **Manual** waits for **Submit**.
+
+## Views
+
+Switch between **Table**, **Transpose**, **Text** and **Tree**. You can also color cells by value, or chart the loaded rows.
+
+## Import
+
+Import `.csv`, `.tsv`, `.txt`, `.xlsx`, `.xlsm`, `.xls` and `.ods` files into an existing table or a new one. Check how the file's columns map to the table before you start.
+
+## Export
+
+Export a whole table as CSV, TSV, JSON, SQL `INSERT` statements or Markdown.
+
+## Follow foreign keys
+
+Right-click a cell to go to the row it refers to, or to the rows that refer to it. `Ctrl+Shift+E` (`⌘⇧E`) draws the schema as an ER diagram.

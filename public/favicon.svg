@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Tsukori 3D App Icon</title>
+  <defs>
+    <linearGradient id="tsukori3d-bg" x1="128" y1="8" x2="128" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60B8FF"/>
+      <stop offset="52%" stop-color="#007AFF"/>
+      <stop offset="100%" stop-color="#0055D4"/>
+    </linearGradient>
+    <linearGradient id="tsukori3d-gloss" x1="128" y1="8" x2="128" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="tsukori3d-spark" x1="185" y1="22" x2="185" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <clipPath id="tsukori3d-clip">
+      <rect x="8" y="8" width="240" height="240" rx="56"/>
+    </clipPath>
+  </defs>
+  <g id="tsukori3d-tile">
+    <!-- Base 3D Cobalt Squircle -->
+    <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#tsukori3d-bg)"/>
+    <g clip-path="url(#tsukori3d-clip)">
+      <!-- Subtle upper specular sheen -->
+      <rect x="8" y="8" width="240" height="108" fill="url(#tsukori3d-gloss)"/>
+      <!-- Tactile 3D bottom bevel lip (matches autocomplete tile inset shadow) -->
+      <path fill="#002A78" fill-opacity="0.36" d="M 8 214 V 248 H 248 V 214 A 56 56 0 0 1 192 234 H 64 A 56 56 0 0 1 8 214 Z"/>
+      <!-- Crisp bright top specular highlight rim -->
+      <path fill="#FFFFFF" fill-opacity="0.52" d="M 64 8 H 192 A 56 56 0 0 1 248 64 V 72 A 56 56 0 0 0 192 18 H 64 A 56 56 0 0 0 8 72 V 64 A 56 56 0 0 1 64 8 Z"/>
+    </g>
+    <!-- Crisp inner translucent rim -->
+    <rect x="10" y="10" width="236" height="236" rx="54" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3.5"/>
+    <!-- Micro-lift shadow under Spark Grid (flat vector offset, zero raster filter) -->
+    <g transform="translate(41, 45) scale(0.68)" fill="#00286B" fill-opacity="0.28">
+      <rect x="24" y="24" width="94" height="94" rx="20"/>
+      <rect x="24" y="138" width="94" height="94" rx="20"/>
+      <rect x="138" y="138" width="94" height="94" rx="20"/>
+      <path d="M 185.0 22.0 C 201.7 54.3 201.7 54.3 234.0 71.0 C 201.7 87.7 201.7 87.7 185.0 120.0 C 168.3 87.7 168.3 87.7 136.0 71.0 C 168.3 54.3 168.3 54.3 185.0 22.0 Z"/>
+    </g>
+    <!-- Foreground Pure White Cells + Glowing Ice-White Lit Spark -->
+    <g transform="translate(41, 40) scale(0.68)">
+      <rect x="24" y="24" width="94" height="94" rx="20" fill="#FFFFFF"/>
+      <rect x="24" y="138" width="94" height="94" rx="20" fill="#FFFFFF"/>
+      <rect x="138" y="138" width="94" height="94" rx="20" fill="#FFFFFF"/>
+      <path d="M 185.0 22.0 C 201.7 54.3 201.7 54.3 234.0 71.0 C 201.7 87.7 201.7 87.7 185.0 120.0 C 168.3 87.7 168.3 87.7 136.0 71.0 C 168.3 54.3 168.3 54.3 185.0 22.0 Z" fill="url(#tsukori3d-spark)"/>
+    </g>
+  </g>
+</svg>

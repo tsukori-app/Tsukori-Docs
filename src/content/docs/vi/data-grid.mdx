@@ -1,0 +1,48 @@
+---
+title: "Lưới dữ liệu"
+description: "Xem, sửa, nhập và xuất dữ liệu bảng."
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+Mở bảng từ cây database, hoặc nhấn `Ctrl+P` (`⌘P`) rồi gõ tên bảng.
+
+## Lọc và sắp xếp
+
+Gõ điều kiện vào ô `WHERE` hoặc thứ tự vào ô `ORDER BY`, rồi nhấn `Ctrl+Enter` (`⌘↵`). Cả hai ô đều có gợi ý.
+
+## Sửa dữ liệu
+
+<Steps>
+
+1. **Sửa ô**
+
+   Nhấn `Enter` rồi gõ. Thêm hàng bằng `Alt+Insert` (`⌘N`), xóa các hàng đang chọn bằng `Ctrl+Del` (`⌘⌫`).
+
+2. **Xem lại**
+
+   Các ô đã đổi được tô màu. Mở phần xem trước để đọc chính xác câu SQL sẽ chạy.
+
+3. **Submit**
+
+   **Submit** để chạy các thay đổi, hoặc **Hủy thay đổi** để bỏ.
+
+</Steps>
+
+Nút **Tx** quyết định khi nào thay đổi được lưu: **Tự động** commit ngay từng thay đổi, **Thủ công** chờ bạn bấm **Submit**.
+
+## Kiểu hiển thị
+
+Chuyển giữa **Table**, **Transpose**, **Text** và **Tree**. Bạn cũng có thể tô màu ô theo giá trị hoặc vẽ biểu đồ từ các hàng đã tải.
+
+## Nhập dữ liệu
+
+Nhập file `.csv`, `.tsv`, `.txt`, `.xlsx`, `.xlsm`, `.xls` và `.ods` vào bảng có sẵn hoặc bảng mới. Hãy kiểm tra cột trong file khớp với cột nào của bảng trước khi bắt đầu.
+
+## Xuất dữ liệu
+
+Xuất cả bảng ra CSV, TSV, JSON, câu lệnh SQL `INSERT` hoặc Markdown.
+
+## Đi theo khóa ngoại
+
+Bấm chuột phải vào một ô để tới hàng mà nó tham chiếu, hoặc tới các hàng tham chiếu đến nó. `Ctrl+Shift+E` (`⌘⇧E`) vẽ schema thành sơ đồ ER.
