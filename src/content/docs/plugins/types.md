@@ -130,7 +130,7 @@ description: "Shared data types, process lifecycle and cancellation."
   "filter": {
     "column": "email",
     "op": "Contains",
-    "value": "@tsukori.dev"
+    "value": "@tsukori.com"
   },
   "sort": {
     "column": "id",

@@ -156,4 +156,4 @@ Include in your PR description:
    node scripts/sign-registry.mjs --validate-only path/to/registry.json
    ```
 
-After maintainer review and merge, Tsukori's release pipeline re-signs the exact raw bytes of `registry.json` into `registry.json.sig` using `scripts/sign-registry.mjs` (Ed25519) and publishes it to `https://plugins.tsukori.dev/v1/registry.json` + GitHub Releases.
+After maintainer review and merge, Tsukori's release pipeline re-signs the exact raw bytes of `registry.json` into `registry.json.sig` using `scripts/sign-registry.mjs` (Ed25519) and publishes it to `https://plugins.tsukori.com/v1/registry.json` + GitHub Releases.
