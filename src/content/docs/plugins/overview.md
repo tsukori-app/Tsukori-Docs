@@ -43,7 +43,7 @@ Because database plugins run as native OS subprocesses with access to active con
 
 | Tier | `trust_tier` | Distribution & Verification | Enterprise Policy |
 | --- | --- | --- | --- |
-| **Tier 1: Official** | `"official"` | Built by Tsukori GitHub Actions (`release-plugins.yml`), served from Cloudflare R2 (`https://plugins.tsukori.dev/v1/...`) with dedicated GitHub Releases fallback tag (`plugins-v1`). Catalog verified via embedded **Ed25519** public key (`registry.json.sig` via `ring::signature::ED25519`) + `sequence` anti-rollback & `expires_at` freshness + per-artifact **SHA-256**. | Always allowed |
+| **Tier 1: Official** | `"official"` | Built by Tsukori GitHub Actions (`release-plugins.yml`), served from Cloudflare R2 (`https://plugins.tsukori.com/v1/...`) with dedicated GitHub Releases fallback tag (`plugins-v1`). Catalog verified via embedded **Ed25519** public key (`registry.json.sig` via `ring::signature::ED25519`) + `sequence` anti-rollback & `expires_at` freshness + per-artifact **SHA-256**. | Always allowed |
 | **Tier 2: Community Registry** | `"community"` | Submitted via Pull Request to Tsukori's registry, source-reviewed by maintainers, and **SHA-256-pinned** inside the Ed25519-signed `registry.json` catalog. | Allowed (pinned hash verified on download) |
 | **Tier 3: Sideloaded** | `"sideloaded"` | Local `.tsukori-plugin` file or direct HTTPS URL. Requires an **explicit user confirmation prompt** warning that native code will execute on the machine (optional SHA-256 pin supported). | **Blocked** when the workspace `PluginInstallPolicy.block_sideloaded_plugins == true` (set by a host extension) |
 
