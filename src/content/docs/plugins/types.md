@@ -31,7 +31,7 @@ description: "Shared data types, process lifecycle and cancellation."
 }
 ```
 
-- `ssl_mode`: `"Disable"` | `"Prefer"` | `"Require"` | `"VerifyFull"`
+- `ssl_mode`: `"Disable"` | `"Prefer"` | `"Require"` | `"VerifyCa"` | `"VerifyFull"`
 - `environment`: `"Local"` | `"Staging"` | `"Production"`
 - `engine`: `"postgres"` | `"sqlite"` | `"mysql"` | `"mssql"` | `"click_house"` | `"redis"` | `"mongo_db"` | `"duck_db"` (legacy enum; plugins should inspect `engine_id` and `extra_options`).
 - `password` is **never** inside `ConnectionProfile`; it is supplied separately in `test_connection` and `connect` params from the OS Keychain.

@@ -11,18 +11,18 @@ Open a query console with `Ctrl+T` (`⌘T`). Consoles are saved, and `Ctrl+Shift
 - To change what runs without a selection, open **Settings → General**: the statement, everything from there to the end, the entire script, or ask each time.
 - `Ctrl+F2` (`⌘F2`) stops the query of the tab in front.
 
-A script runs one statement at a time and stops at the first error. Statements before the error stay in effect. To undo them all instead, turn on **Run a script in one transaction** in the editor settings. This works on PostgreSQL, SQL Server, MySQL and SQLite.
+A script runs one statement at a time and stops at the first error. Statements before the error stay in effect. To undo them all instead, turn on **Run a script in one transaction** in the editor settings. This works on PostgreSQL, SQL Server, MySQL and SQLite, in **Tx: Auto**, when no transaction is open and the script does not start or end one itself.
 
 Tsukori asks before it runs a `DELETE` or `UPDATE` without `WHERE`.
 
 ### Results
 
-Each statement that returns rows gets its own result tab, up to 20. A query shows its first 500 rows, and reads on when you scroll to the end or choose **Load more** or **All rows**. Sorting, filtering and copying use the rows loaded so far.
+Each statement that returns rows gets its own result tab, up to 20. A query shows its first 500 rows, and reads on when you scroll to the end or choose **Load more** or **All rows**. In a script, only the last statement can load more, and not when the script runs in one transaction. Sorting, filtering and copying use the rows loaded so far.
 
 - Pin a result tab to keep it for the next run. You can also rename it or open it as an editor tab.
 - **Output** lists every statement with its time, rows and errors.
 - **Inline results** shows results below their statement in the editor. It is off by default.
-- A result that comes from known tables can be [edited like a table](/data-grid/#edit-data).
+- You can [edit a result like a table](/data-grid/#edit-data) when a simple `SELECT` includes every primary-key column. The console must be in **Tx: Auto** with no open transaction.
 
 ### Parameters
 
@@ -38,7 +38,7 @@ Press `Ctrl+Alt+E` (`⌥⌘E`) to search the queries you ran before, including t
 
 ## Transactions
 
-Each console has its own session, so variables, temporary tables and a typed `BEGIN` stay in it. Switch a console from **Tx: Auto** to **Tx: Manual** to commit or roll back yourself. This works on PostgreSQL, MySQL, SQL Server and SQLite. On the first three you can also choose the isolation level.
+Each console has its own session, so variables, temporary tables and a typed `BEGIN` stay in it. Consoles share a session if you choose that for the connection, or if the server does not allow another one. Switch a console from **Tx: Auto** to **Tx: Manual** to commit or roll back yourself. This works on PostgreSQL, MySQL, SQL Server and SQLite files. On the first three you can also choose the isolation level.
 
 Closing a console with an open transaction asks first.
 

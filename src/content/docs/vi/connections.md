@@ -3,7 +3,7 @@ title: "Kết nối"
 description: "Kết nối trực tiếp tới database hoặc qua SSH tunnel."
 ---
 
-Mở hộp thoại kết nối bằng `Ctrl+Alt+Shift+S` (`⌘;` trên macOS). Điền các trường, hoặc dán một URL kết nối để ứng dụng tự điền. **Kiểm tra kết nối** thử thông tin mà không lưu.
+Mở hộp thoại kết nối bằng `Ctrl+Alt+Shift+S` (`⌘;` trên macOS). Điền các trường, hoặc dán một URL kết nối rồi chọn **Phân tích** để tự điền. **Kiểm tra kết nối** thử thông tin mà không lưu.
 
 Trong danh sách, nhấp một lần để chọn và nhấp đúp để kết nối. Bạn cũng có thể nhân bản, di chuyển, xóa kết nối đang chọn, hoặc chép URL không kèm mật khẩu. **Áp dụng** lưu thay đổi mà không kết nối.
 
@@ -31,6 +31,8 @@ Tên người dùng và mật khẩu dùng được ở mọi nơi cần đăng 
 | SQL Server | Windows hoặc Microsoft Entra ID |
 | MongoDB | Chứng chỉ client X.509 |
 
+Để dùng X.509 với MongoDB, hãy chọn **Verify Full**, dùng một file PEM chứa cả chứng chỉ client và khóa, và kết nối không qua SSH tunnel.
+
 Tab này cũng nhận named instance của SQL Server, socket cục bộ của PostgreSQL và MySQL, replica set của MongoDB, và Sentinel hoặc Cluster của Redis.
 
 Khi bạn chọn lưu mật khẩu, Tsukori lưu vào Windows Credential Manager, macOS Keychain hoặc Linux Secret Service.
@@ -51,7 +53,7 @@ Kết nối chỉ đọc chỉ chạy những câu lệnh chắc chắn là lệ
 | --- | --- |
 | Disable | Không dùng TLS |
 | Prefer | Dùng TLS nếu server hỗ trợ (mặc định) |
-| Require | Từ chối kết nối nếu không có TLS |
+| Require (TLS) | Từ chối kết nối nếu không có TLS |
 | Verify CA | Bắt buộc TLS và kiểm tra bên ký chứng chỉ, không kiểm tra tên host. Chỉ có ở PostgreSQL |
 | Verify Full | Bắt buộc TLS, kiểm tra cả chứng chỉ và tên host |
 
@@ -70,10 +72,11 @@ Lần đầu kết nối tới một server, Tsukori hiện fingerprint của se
 Tab **Tùy chọn** chứa cài đặt cho các phiên của một kết nối:
 
 - **Schema** và **Đối tượng**: mẫu tên mà trình duyệt database hiển thị, ví dụ `public, app_*`. `!tmp_*` để bỏ qua các tên đó.
-- Giao dịch thủ công trong console mới, và một phiên chung cho mọi console.
+- Giao dịch thủ công trong console mới (PostgreSQL, MySQL, SQL Server và SQLite).
+- Một phiên chung cho mọi console (PostgreSQL, SQL Server, SQLite và DuckDB). Không dùng cùng lúc với giao dịch thủ công.
 - Chỉ tải cấu trúc khi làm mới.
 - Giữ kết nối và giới hạn thời gian rảnh: số giây giữa hai lần kiểm tra, và số giây không dùng trước khi tự ngắt.
-- **Múi giờ** và **SQL khởi động**, áp dụng cho mỗi phiên mới.
+- **Múi giờ** (PostgreSQL và MySQL) và **SQL khởi động**, áp dụng cho mỗi phiên mới. Chúng chỉ hiện khi driver hỗ trợ.
 
 Tab **Nâng cao** nhận các cài đặt phiên như `statement_timeout`, `sql_mode` hoặc `busy_timeout`, và gợi ý những tên mà driver biết. Đừng ghi mật khẩu vào hai tab này, vì nội dung được lưu không mã hóa.
 

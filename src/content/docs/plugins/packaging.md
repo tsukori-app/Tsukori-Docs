@@ -85,8 +85,8 @@ plugins/
 ```
 
 To sideload during development:
-1. Open **Tsukori -> Plugins -> Install from File (Sideload)** (or **Install from URL**).
-2. Select your `.tsukori-plugin` archive (optionally paste its SHA-256 digest).
+1. Open **Settings → Database Plugins** and go to **Sideload Third-Party Plugin**.
+2. Optionally paste the SHA-256 digest, then choose **Install .tsukori-plugin File...** or **Install from URL**.
 3. Confirm the explicit security prompt. Tsukori validates `plugin.json`, checks `protocol_version == 2`, extracts with zip-slip protection, marks the binary executable on Unix, and hot-registers the engine into `DriverRegistry` immediately — no app restart required.
 
 ## Submitting to the Community Plugin Registry

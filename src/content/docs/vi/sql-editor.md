@@ -11,18 +11,18 @@ Mở query console bằng `Ctrl+T` (`⌘T`). Console được lưu lại, và `C
 - Để đổi phần được chạy khi bạn không chọn đoạn nào, mở **Cài đặt → Chung**: câu lệnh, từ đó tới hết, toàn bộ script, hoặc hỏi mỗi lần.
 - `Ctrl+F2` (`⌘F2`) dừng truy vấn của tab đang mở.
 
-Script chạy lần lượt từng câu lệnh và dừng ở lỗi đầu tiên. Các câu lệnh trước lỗi vẫn có hiệu lực. Nếu muốn hoàn tác tất cả, bật **Chạy script trong một giao dịch** trong cài đặt trình soạn thảo. Tùy chọn này dùng được với PostgreSQL, SQL Server, MySQL và SQLite.
+Script chạy lần lượt từng câu lệnh và dừng ở lỗi đầu tiên. Các câu lệnh trước lỗi vẫn có hiệu lực. Nếu muốn hoàn tác tất cả, bật **Chạy script trong một giao dịch** trong cài đặt trình soạn thảo. Tùy chọn này dùng được với PostgreSQL, SQL Server, MySQL và SQLite, ở **Tx: Tự động**, khi không có giao dịch đang mở và script không tự bắt đầu hay kết thúc giao dịch.
 
 Tsukori hỏi trước khi chạy `DELETE` hoặc `UPDATE` thiếu `WHERE`.
 
 ### Kết quả
 
-Mỗi câu lệnh trả về dòng có một tab kết quả riêng, tối đa 20 tab. Truy vấn hiện 500 dòng đầu, rồi đọc tiếp khi bạn cuộn tới cuối hoặc chọn **Tải thêm** hay **Tất cả các dòng**. Sắp xếp, lọc và sao chép chỉ dùng các dòng đã tải.
+Mỗi câu lệnh trả về dòng có một tab kết quả riêng, tối đa 20 tab. Truy vấn hiện 500 dòng đầu, rồi đọc tiếp khi bạn cuộn tới cuối hoặc chọn **Tải thêm** hay **Tất cả các dòng**. Trong một script, chỉ câu lệnh cuối tải thêm được, trừ khi script chạy trong một giao dịch. Sắp xếp, lọc và sao chép chỉ dùng các dòng đã tải.
 
 - Ghim tab kết quả để giữ lại cho lần chạy sau. Bạn cũng có thể đổi tên hoặc mở nó thành tab riêng.
 - **Output** liệt kê từng câu lệnh kèm thời gian, số dòng và lỗi.
 - **Kết quả trong trình soạn thảo** hiện kết quả ngay dưới câu lệnh. Mặc định tùy chọn này tắt.
-- Kết quả lấy từ các bảng xác định được có thể [sửa như một bảng](/vi/data-grid/#sửa-dữ-liệu).
+- Bạn có thể [sửa kết quả như một bảng](/vi/data-grid/#sửa-dữ-liệu) khi câu `SELECT` đơn giản có đủ các cột khóa chính. Console phải ở **Tx: Tự động** và không có giao dịch đang mở.
 
 ### Tham số
 
@@ -38,7 +38,7 @@ Nhấn `Ctrl+Alt+E` (`⌥⌘E`) để tìm các truy vấn đã chạy, kể c�
 
 ## Giao dịch
 
-Mỗi console có phiên riêng, nên biến, bảng tạm và lệnh `BEGIN` bạn gõ chỉ nằm trong console đó. Chuyển console từ **Tx: Tự động** sang **Tx: Thủ công** để tự commit hoặc rollback. Tính năng này dùng được với PostgreSQL, MySQL, SQL Server và SQLite. Với ba loại đầu, bạn còn chọn được mức cô lập.
+Mỗi console có phiên riêng, nên biến, bảng tạm và lệnh `BEGIN` bạn gõ chỉ nằm trong console đó. Các console dùng chung một phiên nếu bạn chọn vậy cho kết nối, hoặc nếu server không cho mở thêm phiên. Chuyển console từ **Tx: Tự động** sang **Tx: Thủ công** để tự commit hoặc rollback. Tính năng này dùng được với PostgreSQL, MySQL, SQL Server và file SQLite. Với ba loại đầu, bạn còn chọn được mức cô lập.
 
 Khi bạn đóng console còn giao dịch đang mở, ứng dụng sẽ hỏi trước.
 

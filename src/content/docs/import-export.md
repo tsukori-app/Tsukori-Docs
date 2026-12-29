@@ -13,7 +13,7 @@ Choose **Import from file…** in the table toolbar, or in the right-click menu 
 
 Values such as `+84901234567` or `00701` stay text in a new table, because a number column would change them.
 
-You can stop at the first error, store values that do not fit as `NULL`, or write rejected rows to a file. **Disable indexes and triggers** makes large imports faster. Triggers and constraints return to their earlier state at the end.
+You can stop at the first error, store values that do not fit as `NULL`, or write rejected rows to a file. For a table that exists, **Disable indexes and triggers** makes large imports faster. It switches off triggers on PostgreSQL, triggers and constraints on SQL Server, and the upkeep of non-unique indexes on MySQL. They return to their earlier state at the end. If that fails, Tsukori shows the SQL that restores them.
 
 ## Export
 

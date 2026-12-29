@@ -31,6 +31,8 @@ A user name and password work everywhere they are needed. Some databases have mo
 | SQL Server | Windows, or Microsoft Entra ID |
 | MongoDB | X.509 client certificate |
 
+For X.509 with MongoDB, choose **Verify Full**, use one PEM file with both the client certificate and its key, and connect without an SSH tunnel.
+
 The same tab takes a named instance for SQL Server, a local socket for PostgreSQL and MySQL, a replica set for MongoDB, and Sentinel or Cluster for Redis.
 
 When you choose to save a password, it goes to Windows Credential Manager, the macOS Keychain or the Linux Secret Service.
@@ -51,7 +53,7 @@ A read-only connection runs only statements that are known to read. PostgreSQL, 
 | --- | --- |
 | Disable | Never use TLS |
 | Prefer | Use TLS when the server offers it (default) |
-| Require | Refuse to connect without TLS |
+| Require (TLS) | Refuse to connect without TLS |
 | Verify CA | Require TLS and check who signed the certificate, but not the host name. PostgreSQL only |
 | Verify Full | Require TLS and check the certificate and the host name |
 
@@ -70,10 +72,11 @@ The first time you reach a server, Tsukori shows its fingerprint. Compare it wit
 The **Options** tab holds settings for the sessions of one connection:
 
 - **Schemas** and **Objects**: patterns for the names the explorer lists, such as `public, app_*`. `!tmp_*` leaves names out.
-- Manual transactions in new consoles, and one session for all consoles.
+- Manual transactions in new consoles (PostgreSQL, MySQL, SQL Server and SQLite).
+- One session for all consoles (PostgreSQL, SQL Server, SQLite and DuckDB). It cannot be combined with manual transactions.
 - Load only the structure when you refresh.
 - **Keep Alive** and **Idle Limit**: seconds between checks while idle, and seconds without use until it disconnects.
-- **Time Zone** and **Startup SQL**, used for every new session.
+- **Time Zone** (PostgreSQL and MySQL) and **Startup SQL**, used for every new session. They appear when the driver supports them.
 
 The **Advanced** tab takes session settings such as `statement_timeout`, `sql_mode` or `busy_timeout`. It suggests the names a driver knows. Do not put passwords on these two tabs: they are saved without encryption.
 

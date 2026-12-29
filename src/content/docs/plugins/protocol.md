@@ -103,8 +103,8 @@ Error:
 | # | Method | Required? | `params` Shape | `result` Shape |
 | --- | --- | --- | --- | --- |
 | 1 | `handshake` | **Yes** | `{ protocol_version, app_version }` | `{ protocol_version, plugin_id, engine_id, plugin_version, capabilities }` |
-| 2 | `test_connection` | **Yes** | `{ profile, password }` | `{ server_version, latency_ms }` |
-| 3 | `connect` | **Yes** | `{ profile, password }` | `{ connected, server_version }` |
+| 2 | `test_connection` | **Yes** | `{ profile, password, tunnel? }` | `{ server_version, latency_ms }` |
+| 3 | `connect` | **Yes** | `{ profile, password, tunnel? }` | `{ connected, server_version }` |
 | 4 | `load_schema` | **Yes** | `{}` | [`SchemaOverview`](/plugins/types/#schemaoverview) |
 | 5 | `fetch_table_page` | **Yes** | [`TablePageRequest`](/plugins/types/#tablepagerequest) | [`ColumnarResult`](/plugins/types/#columnarresult--columnbuffer) |
 | 6 | `execute_sql` | **Yes** | `{ sql, max_rows? }` | [`ColumnarResult`](/plugins/types/#columnarresult--columnbuffer) with `cursor_id?` |
@@ -153,6 +153,8 @@ Tests connectivity without keeping a long-lived session open (the host spawns an
   ```json
   { "server_version": "PostgreSQL 16.4", "latency_ms": 14.2 }
   ```
+
+When the host opened an SSH tunnel, `tunnel` is `{ "host", "port" }`. Dial that address instead of the one in `profile`, and keep `profile.host` as the name for TLS checks. The same holds for `connect`.
 
 #### 3. `connect`
 Establishes the dedicated connection owned by this subprocess for its remaining lifetime.

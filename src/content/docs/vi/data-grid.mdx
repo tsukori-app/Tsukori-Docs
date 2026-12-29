@@ -35,13 +35,13 @@ Gõ điều kiện vào ô `WHERE` hoặc thứ tự vào ô `ORDER BY`, rồi n
 
 Nút **Tx** quyết định khi nào thay đổi được lưu: **Tự động** commit ngay từng thay đổi, còn **Thủ công** chờ bạn bấm **Gửi**.
 
-Nếu trong lúc đó người khác đã sửa cùng ô hoặc xóa dòng, Tsukori không lưu gì và báo cho bạn.
+Nếu trong lúc đó người khác đã sửa cùng ô hoặc xóa dòng, Tsukori không lưu gì và báo cho bạn. Redis và MongoDB không có bước kiểm tra này.
 
 ### Những gì không sửa được
 
 - View, và bảng của database không hỗ trợ sửa trong lưới, ví dụ ClickHouse.
 - Cột do database tự điền: cột tính toán, `GENERATED ALWAYS AS IDENTITY`, cột identity và `rowversion` của SQL Server.
-- Kết quả truy vấn không xác định được lấy từ bảng nào.
+- Kết quả truy vấn thiếu cột khóa chính của bảng, hoặc có `DISTINCT`, `GROUP BY` hay `HAVING`.
 - Mọi thứ trên kết nối chỉ đọc.
 
 Server MongoDB không có giao dịch sẽ lưu từng thay đổi một. Nếu có thay đổi bị lỗi, thông báo cho biết đã lưu được bao nhiêu.

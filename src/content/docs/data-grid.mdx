@@ -35,13 +35,13 @@ Type a condition in the `WHERE` box or an order in `ORDER BY`, then press `Ctrl+
 
 The **Tx** switch decides when changes are saved: **Auto** commits each change at once, and **Manual** waits for **Submit**.
 
-If someone else changed the same cell or deleted the row in the meantime, nothing is saved and Tsukori tells you.
+If someone else changed the same cell or deleted the row in the meantime, nothing is saved and Tsukori tells you. Redis and MongoDB do not have this check.
 
 ### What cannot be edited
 
 - Views, and tables of an engine without grid editing, such as ClickHouse.
 - Columns the database fills itself: computed columns, `GENERATED ALWAYS AS IDENTITY`, and SQL Server identity and `rowversion` columns.
-- Query results that cannot be traced to their tables.
+- Query results without every primary-key column of the table, or with `DISTINCT`, `GROUP BY` or `HAVING`.
 - Anything on a read-only connection.
 
 MongoDB servers without transactions save changes one by one. If one fails, the message says how many were saved.
