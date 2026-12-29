@@ -8,14 +8,15 @@ description: "Package a plugin, install it locally and submit it."
 ### Testing Checklist
 
 Before packaging, verify your plugin with an automated subprocess test (like `examples/community-plugin-node/plugin.test.mjs`) covering:
-1. `handshake` returns `protocol_version: 1` and rejects mismatched protocol versions with `protocol_mismatch`.
+1. `handshake` returns `protocol_version: 2` and rejects mismatched protocol versions with `protocol_mismatch`.
 2. `test_connection` succeeds on valid targets and returns `connection_failed` on bad credentials/paths.
 3. `load_schema` emits valid `SchemaOverview` with PascalCase `DataTypeCategory` values.
 4. `fetch_table_page` emits valid `ColumnarResult` with externally-tagged `ColumnBuffer` arrays (`{ "Int": [...] }`, `{ "Text": [...] }`, etc.) matching `row_count`.
 5. `execute_sql` & `commit_staged_sql` handle both success and error/rollback cleanly.
 6. If `capabilities.query_cancellation == true`, `cancel_running_query` interrupts an in-flight query concurrently without deadlocking `stdin`.
 7. Zero non-protocol output ever appears on `stdout` (all logs on `stderr`).
-8. `shutdown` returns `{ "ok": true }` and exits with code `0`.
+8. A request with an unknown method gets an `unsupported` error with the same `id`.
+9. `shutdown` returns `{ "ok": true }` and exits with code `0`.
 
 ### Packaging into `.tsukori-plugin`
 
@@ -25,7 +26,7 @@ Valid target labels:
 - `windows-x64`, `windows-arm64`
 - `macos-arm64`, `macos-x64`
 - `linux-x64`, `linux-arm64`
-- `any` (cross-platform runtime plugins using `command` + `runtime_args`)
+- `any` (themes, and cross-platform runtime plugins using `command` + `runtime_args`)
 
 #### Windows (PowerShell 5.1 / PowerShell 7)
 
@@ -73,7 +74,7 @@ Layout:
 ```text
 plugins/
 ├── installed.json
-├── tsukori.postgres/
+├── tsukori.driver.postgres/
 │   └── 0.1.0/
 │       ├── plugin.json
 │       └── tsukori-driver-postgres[.exe]
@@ -86,8 +87,7 @@ plugins/
 To sideload during development:
 1. Open **Tsukori -> Plugins -> Install from File (Sideload)** (or **Install from URL**).
 2. Select your `.tsukori-plugin` archive (optionally paste its SHA-256 digest).
-3. Confirm the explicit security prompt. Tsukori validates `plugin.json`, checks `protocol_version == 1`, extracts with zip-slip protection, marks the binary executable on Unix, and hot-registers the engine into `DriverRegistry` immediately — no app restart required.
-
+3. Confirm the explicit security prompt. Tsukori validates `plugin.json`, checks `protocol_version == 2`, extracts with zip-slip protection, marks the binary executable on Unix, and hot-registers the engine into `DriverRegistry` immediately — no app restart required.
 
 ## Submitting to the Community Plugin Registry
 
@@ -113,7 +113,7 @@ Community plugins appear in Tsukori's Ed25519-signed `registry.json` catalog usi
       "name": "Community CSV & KV Engine (Node.js)",
       "engine_id": "community.example",
       "version": "0.1.0",
-      "protocol_version": 1,
+      "protocol_version": 2,
       "min_app_version": "0.1.0",
       "trust_tier": "community",
       "author": "Your Name or Org",
@@ -127,7 +127,6 @@ Community plugins appear in Tsukori's Ed25519-signed `registry.json` catalog usi
         "transactions": true,
         "inline_editing": true,
         "modify_table_ddl": false,
-        "lock_linter": false,
         "query_cancellation": true,
         "is_file_based": true,
         "view_mode": "sql"
@@ -145,12 +144,14 @@ Community plugins appear in Tsukori's Ed25519-signed `registry.json` catalog usi
 }
 ```
 
+A theme has `"kind": "theme"` and `themes`, copied from its `plugin.json`, in place of `engine_id`, `protocol_version` and `capabilities`. Its only artifact is `any`. The app skips an entry it cannot read, such as a newer kind of plugin.
+
 ### 3. Open a Community Registry Pull Request
 
 Include in your PR description:
 1. Link to the public source repository and exact release tag.
 2. Exact `sha256` and `size_bytes` for every target `.tsukori-plugin` archive (immutable release URLs — never floating `latest` URLs).
-3. Test output showing your plugin passes Protocol v1 `handshake`, `connect`, `load_schema`, `fetch_table_page`, `execute_sql`, and `shutdown`.
+3. Test output showing your plugin passes Protocol v2 `handshake`, `connect`, `load_schema`, `fetch_table_page`, `execute_sql`, and `shutdown`.
 4. Confirm catalog schema validity locally with:
    ```bash
    node scripts/sign-registry.mjs --validate-only path/to/registry.json

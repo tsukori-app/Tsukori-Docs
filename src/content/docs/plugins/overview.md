@@ -9,6 +9,8 @@ Tsukori runs every database driver as a separate process. To add an engine, you 
 File paths such as `examples/` and `scripts/` refer to the Tsukori source repository, which is not public yet.
 :::
 
+These pages describe protocol 2. A driver made for protocol 1 must be updated before Tsukori loads it.
+
 ## Architecture at a Glance
 
 ```text
@@ -31,13 +33,12 @@ File paths such as `examples/` and `scripts/` refer to the Tsukori source reposi
 
 Key design principles:
 - **Zero-copy-friendly binary codec or effortless JSON:** Compiled drivers (Rust, Go, C++) typically choose `wire_format: "msgpack"` for high-throughput columnar result transfer. Scripted or lightweight plugins (Node.js, Python) can choose `wire_format: "json"` (NDJSON) with zero external dependencies.
-- **Strict `stdout` hygiene:** `stdout` is **exclusively** for Protocol v1 frames. Write all diagnostics, warnings, and debug logs to `stderr` (Tsukori captures `stderr` in a bounded ring buffer for crash reports and logs).
+- **Strict `stdout` hygiene:** `stdout` is **exclusively** for Protocol v2 frames. Write all diagnostics, warnings, and debug logs to `stderr` (Tsukori captures `stderr` in a bounded ring buffer for crash reports and logs).
 - **100% Free-tier plugins:** All database engine plugins work for Free, Pro, and Team users.
-
 
 ## Security & 3-Tier Trust Model
 
-> **Security Boundary Note:** Database plugins execute as **native OS subprocesses under the user's OS account** — subprocess separation provides **crash isolation, deterministic memory reclamation, OS Keychain credential scoping, and scrubbing of host-only secret environment variables**, **NOT an OS security sandbox**. Sideloaded plugins are also prevented from claiming reserved official `engine_id`s (`postgres`, `sqlite`, `mysql`, `mssql`, `clickhouse`, `redis`, `mongodb`, `duckdb`) or shadowing higher-trust installed drivers.
+> **Security Boundary Note:** Database plugins execute as **native OS subprocesses under the user's OS account** — subprocess separation provides **crash isolation, deterministic memory reclamation, OS Keychain credential scoping, and scrubbing of host-only secret environment variables**, **NOT an OS security sandbox**. Community and sideloaded plugins are also prevented from claiming the reserved names of official plugins (see `id` and `engine_id` in the manifest table) or replacing higher-trust installed plugins.
 
 Because database plugins run as native OS subprocesses with access to active connection credentials passed over `stdin`, Tsukori enforces a strict **3-tier trust model**:
 

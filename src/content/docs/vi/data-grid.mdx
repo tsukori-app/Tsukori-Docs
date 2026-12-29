@@ -1,15 +1,19 @@
 ---
 title: "Lưới dữ liệu"
-description: "Xem, sửa, nhập và xuất dữ liệu bảng."
+description: "Xem, lọc và sửa dữ liệu của bảng."
 ---
 
 import { Steps } from "@astrojs/starlight/components";
 
-Mở bảng từ cây database, hoặc nhấn `Ctrl+P` (`⌘P`) rồi gõ tên bảng.
+Mở bảng từ trình duyệt database, hoặc nhấn `Ctrl+P` (`⌘P`) rồi gõ tên bảng.
 
 ## Lọc và sắp xếp
 
-Gõ điều kiện vào ô `WHERE` hoặc thứ tự vào ô `ORDER BY`, rồi nhấn `Ctrl+Enter` (`⌘↵`). Cả hai ô đều có gợi ý.
+Gõ điều kiện vào ô `WHERE` hoặc thứ tự vào ô `ORDER BY`, rồi nhấn `Ctrl+Enter` (`⌘↵`). Cả hai ô đều có gợi ý. `Shift+Enter` xuống dòng trong ô `WHERE`.
+
+- Nhấp chuột phải vào một ô và chọn mục lọc theo cột để thêm điều kiện theo giá trị của ô.
+- Bộ lọc ở tiêu đề cột chỉ hiện hoặc ẩn giá trị trong trang đã tải.
+- `Ctrl+F` (`⌘F`) tìm trong các dòng đã tải.
 
 ## Sửa dữ liệu
 
@@ -17,32 +21,47 @@ Gõ điều kiện vào ô `WHERE` hoặc thứ tự vào ô `ORDER BY`, rồi n
 
 1. **Sửa ô**
 
-   Nhấn `Enter` rồi gõ. Thêm hàng bằng `Alt+Insert` (`⌘N`), xóa các hàng đang chọn bằng `Ctrl+Del` (`⌘⌫`).
+   Nhấn `Enter` rồi gõ. Thêm dòng bằng `Alt+Insert` (`⌘N`), hoặc xóa các dòng đang chọn bằng `Ctrl+Del` (`⌘⌫`). `Ctrl+Z` (`⌘Z`) hoàn tác thay đổi chưa gửi.
 
 2. **Xem lại**
 
-   Các ô đã đổi được tô màu. Mở phần xem trước để đọc chính xác câu SQL sẽ chạy.
+   Các ô đã sửa được tô nổi bật. Mở phần xem trước để đọc chính xác câu SQL.
 
-3. **Submit**
+3. **Gửi**
 
-   **Submit** để chạy các thay đổi, hoặc **Hủy thay đổi** để bỏ.
+   **Gửi** chạy các thay đổi. **Hủy thay đổi** bỏ chúng đi.
 
 </Steps>
 
-Nút **Tx** quyết định khi nào thay đổi được lưu: **Tự động** commit ngay từng thay đổi, **Thủ công** chờ bạn bấm **Submit**.
+Nút **Tx** quyết định khi nào thay đổi được lưu: **Tự động** commit ngay từng thay đổi, còn **Thủ công** chờ bạn bấm **Gửi**.
 
-## Kiểu hiển thị
+Nếu trong lúc đó người khác đã sửa cùng ô hoặc xóa dòng, Tsukori không lưu gì và báo cho bạn.
 
-Chuyển giữa **Table**, **Transpose**, **Text** và **Tree**. Bạn cũng có thể tô màu ô theo giá trị hoặc vẽ biểu đồ từ các hàng đã tải.
+### Những gì không sửa được
 
-## Nhập dữ liệu
+- View, và bảng của database không hỗ trợ sửa trong lưới, ví dụ ClickHouse.
+- Cột do database tự điền: cột tính toán, `GENERATED ALWAYS AS IDENTITY`, cột identity và `rowversion` của SQL Server.
+- Kết quả truy vấn không xác định được lấy từ bảng nào.
+- Mọi thứ trên kết nối chỉ đọc.
 
-Nhập file `.csv`, `.tsv`, `.txt`, `.xlsx`, `.xlsm`, `.xls` và `.ods` vào bảng có sẵn hoặc bảng mới. Hãy kiểm tra cột trong file khớp với cột nào của bảng trước khi bắt đầu.
+Server MongoDB không có giao dịch sẽ lưu từng thay đổi một. Nếu có thay đổi bị lỗi, thông báo cho biết đã lưu được bao nhiêu.
 
-## Xuất dữ liệu
+## Cột và dòng
 
-Xuất cả bảng ra CSV, TSV, JSON, câu lệnh SQL `INSERT` hoặc Markdown.
+- Nhấp chuột phải vào tiêu đề cột để ghim sang trái, ẩn hoặc di chuyển cột. `Ctrl+F12` (`⌘F12`) mở danh sách cột.
+- Giữ `Alt` để xem comment thay cho tên cột, hoặc bật cố định trong menu tùy chọn.
+- Menu số dòng mỗi trang cho phép gõ số bạn muốn.
+- **Tự làm mới** tải lại bảng sau mỗi vài giây hoặc vài phút. Tính năng này chờ khi bạn đang sửa, và tự tắt sau ba lần lỗi.
+- Nút lịch sử liệt kê từng lần tải và gửi trong phiên này, kèm SQL và thời gian.
+
+## Dạng xem
+
+**Xem dạng** chuyển giữa **Bảng**, **Chuyển vị**, **Chữ** và **Cây**. Bạn cũng có thể tô màu ô theo giá trị. Với Redis và Valkey, dạng xem khóa hiện các khóa theo cây và sửa được string, hash, list, set, sorted set và stream.
 
 ## Đi theo khóa ngoại
 
-Bấm chuột phải vào một ô để tới hàng mà nó tham chiếu, hoặc tới các hàng tham chiếu đến nó. `Ctrl+Shift+E` (`⌘⇧E`) vẽ schema thành sơ đồ ER.
+Nhấp chuột phải vào một ô và chọn **Đi tới** để mở dòng mà ô tham chiếu, hoặc các dòng tham chiếu tới nó.
+
+## Nhập và xuất
+
+Xem [Nhập, xuất và sao chép](/vi/import-export/).

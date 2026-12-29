@@ -34,7 +34,7 @@ export default defineConfig({
         {
           label: "Use Tsukori",
           translations: { vi: "Sử dụng Tsukori" },
-          items: ["sql-editor", "data-grid", "shortcuts"],
+          items: ["sql-editor", "data-grid", "import-export", "shortcuts"],
         },
         {
           label: "Build a plugin",

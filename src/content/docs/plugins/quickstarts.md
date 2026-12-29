@@ -195,7 +195,7 @@ def handle(req: dict) -> None:
     method = req.get("method", "")
     params = req.get("params") or {}
     if method == "handshake":
-        send({"id": req_id, "ok": True, "result": {"protocol_version": 1, "plugin_id": "community.py", "engine_id": "community.py", "plugin_version": "0.1.0", "capabilities": {"schemas": False, "enums": False, "transactions": False, "inline_editing": False, "modify_table_ddl": False, "visual_explain": False, "lock_linter": False, "rls_simulator": False, "live_diagnostics": False, "query_cancellation": False, "is_file_based": False, "view_mode": "sql"}}})
+        send({"id": req_id, "ok": True, "result": {"protocol_version": 2, "plugin_id": "community.py", "engine_id": "community.py", "plugin_version": "0.1.0", "capabilities": {"schemas": False, "enums": False, "transactions": False, "inline_editing": False, "modify_table_ddl": False, "visual_explain": False, "rls_simulator": False, "live_diagnostics": False, "query_cancellation": False, "is_file_based": False, "view_mode": "sql"}}})
     elif method == "shutdown":
         send({"id": req_id, "ok": True, "result": {"ok": True}})
         sys.exit(0)

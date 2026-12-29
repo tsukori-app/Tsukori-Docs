@@ -104,9 +104,27 @@ description: "Shared data types, process lifecycle and cancellation."
       "name": "user_role",
       "variants": ["admin", "member", "viewer"]
     }
+  ],
+  "routines": [
+    { "schema": "public", "name": "total", "kind": "function", "signature": "order_id integer", "returns": "numeric", "language": "sql" }
+  ],
+  "triggers": [
+    { "schema": "public", "table": "users", "name": "set_updated_at", "timing": "BEFORE", "events": "INSERT OR UPDATE", "enabled": true }
+  ],
+  "sequences": [
+    { "schema": "public", "name": "users_id_seq", "data_type": "bigint", "increment": "1", "last_value": "42" }
   ]
 }
 ```
+
+- `routines`, `triggers` and `sequences` are optional. Leave a list empty when the user may not read it; do not fail the whole schema.
+- A table can have `"kind"`: `"table"` (default), `"partitioned_table"`, `"view"` or `"materialized_view"`. Rows of a view cannot be edited in the grid.
+- A table can have `"checks"`: `[{ "name": "positive", "expression": "(n > 0)" }]`.
+- A table can have `"column_extras"`, by column name: `{ "total": { "identity": false, "definition": "GENERATED ALWAYS AS (price * n) STORED" } }`. The grid does not edit a column whose `definition` has `AS (` or starts with `GENERATED ALWAYS AS IDENTITY`.
+
+A table may also carry `options`, a map of strings that says how it is stored. The table dialog shows them and uses them to create a table: `engine`, `order_by` and `partition_by` for ClickHouse; `engine`, `charset` and `collation` for MySQL; `strict` and `without_rowid` with the value `"true"` for SQLite.
+
+An index may also carry `granularity` (a number): how many blocks of rows one entry of a data skipping index covers.
 
 #### `DataTypeCategory` Wire Values (`ColumnMeta.category`)
 
@@ -177,6 +195,7 @@ Valid `ColumnBuffer` variants (externally tagged single-key object):
 - `{ "Text": Array<string | null> }`
 - `{ "Json": Array<string | null> }` (each non-null element is a JSON-encoded **string**)
 
+A column whose values do not fit its variant is sent as `Text`, whatever its category: integers beyond 64 bits, or `NaN` and infinity, which arrive as `null` in a `Float` buffer.
 
 ## Process Lifecycle & Concurrent `request_id` Cancellation
 
@@ -188,7 +207,7 @@ Tsukori spawns **one plugin subprocess per open database connection** (plus an e
 Host (ProcessDriver)                                  Plugin Subprocess
    │                                                          │
    ├── spawn(entrypoint / command + runtime_args) ───────────▶│
-   ├── id=1  handshake { protocol_version: 1 } ──────────────▶│
+   ├── id=1  handshake { protocol_version: 2 } ──────────────▶│
    │◀─ id=1  ok { plugin_id, capabilities, ... } ─────────────┤
    ├── id=2  connect { profile, password } ──────────────────▶│
    │◀─ id=2  ok { connected: true, server_version } ──────────┤
@@ -205,6 +224,31 @@ Host (ProcessDriver)                                  Plugin Subprocess
    │◀─ id=6  ok { ok: true } ─────────────────────────────────┤
    │         process exits with code 0                        X
 ```
+
+### Sessions
+
+Each SQL console runs on a database session of its own, so its variables, temporary tables and open transaction never reach other tabs.
+
+- `open_session` opens another session of the connection, on `database` when given, and returns a `session_id`.
+- Later requests carry it next to `id`: `{"id": 9, "session_id": 1, "method": "execute_sql", "params": {"sql": "BEGIN"}}`. A request without `session_id` runs on the session `connect` opened.
+- Requests also carry `read_only` next to `id`: whether the user has the connection locked against writing now. It can change at any time and counts from that request on, for the whole connection. The app refuses SQL that may write before it reaches your plugin; make the database refuse it too if it can, and check the commands yourself if your engine has no SQL. An older app does not send it: `profile.read_only` then holds the value from the start.
+- Every `execute_sql` of one session must run on the same server connection, also when your driver uses a pool.
+- `cancel_running_query` stops only a query of the session it names, and only while `target_request_id` is still running.
+- `close_session` rolls back what the session left open. The reply is ignored.
+- Return `unsupported` if your engine has one session per connection. Consoles then share it, and manual transactions are off.
+
+### Large results
+
+SQL consoles send `max_rows` (500) so that a query on a big table does not fill the memory of the app.
+
+- Return the first `max_rows` rows and, when there are more, a `cursor_id` next to the fields of the result. Without `cursor_id` the result is complete.
+- `fetch_more { cursor_id, max_rows }` returns the next rows, with the same `cursor_id` while more follow. The app asks when the user scrolls to the end or wants every row.
+- `close_cursor` ends the query. The reply is ignored. A cursor also ends with its session, and when the session runs another statement; `fetch_more` then answers with an error.
+- Never change the SQL to page it. Page only a single statement that reads, and run everything else to its end.
+- Ending a query early must not roll back the transaction of the session.
+- An open query can hold locks. Close one that nobody read from for five minutes.
+
+Drivers written in Rust implement `DatabaseDriver::execute_page`; `db_driver::OpenQuery` pages a query that a client library streams row by row.
 
 ### Mandatory Concurrency Rules
 
