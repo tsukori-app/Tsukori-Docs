@@ -9,7 +9,7 @@ Nút **Phiên ứng dụng** trên thanh tiêu đề liệt kê các kết nối
 
 ## Truy vấn nhiều kết nối cùng lúc
 
-**Nhiều nguồn** trong cùng khung chạy một câu `SELECT` chỉ đọc trên 2 đến 12 kết nối. Tính năng này dùng được với PostgreSQL, MySQL, SQLite và DuckDB, và cần driver DuckDB. Nguồn SQLite và DuckDB phải là file database, không qua SSH tunnel. Nguồn PostgreSQL và MySQL không dùng được file chứng chỉ, socket cục bộ, hoặc SSH cùng Verify Full, và PostgreSQL phải đăng nhập bằng mật khẩu. DuckDB có thể phải tải thêm extension; Tsukori hỏi bạn cho phép trong lần chạy đó.
+**Nhiều nguồn** trong cùng khung chạy một câu `SELECT` chỉ đọc trên 2 đến 12 kết nối. Tính năng này dùng được với PostgreSQL, MySQL, SQLite và DuckDB, và cần driver DuckDB. Nguồn SQLite và DuckDB phải là file database có sẵn, không qua SSH tunnel. Nguồn PostgreSQL và MySQL không dùng được file chứng chỉ, socket cục bộ, named pipe, hoặc SSH cùng Verify Full, và PostgreSQL phải đăng nhập bằng mật khẩu, không dùng file mật khẩu. DuckDB có thể phải tải thêm extension; Tsukori hỏi bạn cho phép trong lần chạy đó.
 
 ## Database trên máy
 

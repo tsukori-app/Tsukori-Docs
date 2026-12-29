@@ -9,7 +9,7 @@ The **App sessions** button in the title bar lists your open connections with th
 
 ## Query several connections at once
 
-**Multiple sources** in the same panel runs one read-only `SELECT` over 2 to 12 connections. It works with PostgreSQL, MySQL, SQLite and DuckDB, and needs the DuckDB driver. SQLite and DuckDB sources must be database files, without an SSH tunnel. PostgreSQL and MySQL sources cannot use certificate files, a local socket, or SSH together with Verify Full, and PostgreSQL must sign in with a password. DuckDB may have to download an extension first; Tsukori asks you to allow it for that run.
+**Multiple sources** in the same panel runs one read-only `SELECT` over 2 to 12 connections. It works with PostgreSQL, MySQL, SQLite and DuckDB, and needs the DuckDB driver. SQLite and DuckDB sources must be existing database files, without an SSH tunnel. PostgreSQL and MySQL sources cannot use certificate files, a local socket, a named pipe, or SSH together with Verify Full, and PostgreSQL must sign in with a password, not a password file. DuckDB may have to download an extension first; Tsukori asks you to allow it for that run.
 
 ## Local databases
 
