@@ -36,4 +36,4 @@ Các cuộc chat được lưu trên máy này, không mã hóa, gồm cả nh�
 
 ## Gợi ý khi gõ
 
-Gợi ý SQL trong dòng hiện chữ xám sau con trỏ, nhấn `Tab` để nhận. Tính năng này chạy offline, kể cả khi trợ lý tắt. Mặc định tính năng này tắt.
+**Gợi ý SQL khi gõ** hiện chữ xám sau con trỏ, nhấn `Tab` để nhận. Tính năng này chạy offline, kể cả khi trợ lý tắt. Mặc định tính năng này tắt.

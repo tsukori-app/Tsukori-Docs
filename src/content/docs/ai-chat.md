@@ -36,4 +36,4 @@ Chats are saved on this computer without encryption, including the rows the assi
 
 ## Suggestions while you type
 
-Inline SQL suggestions show gray text after the cursor, which `Tab` accepts. They work offline, also with the assistant off. They are off by default.
+**Suggest SQL while typing** shows gray text after the cursor, which `Tab` accepts. It works offline, also with the assistant off. It is off by default.
