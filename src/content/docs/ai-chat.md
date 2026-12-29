@@ -26,7 +26,7 @@ Each SQL block in an answer has buttons to run it or put it in the editor. You c
 
 ## Queries of the assistant
 
-The assistant can ask to run a `SELECT`. Each one waits for your approval. You can let a chat run them without asking, for that chat only; Production connections always ask. At most 200 rows of a query are sent to the service.
+On PostgreSQL, MySQL and SQLite, the assistant can ask to run a `SELECT`. Each one waits for your approval. You can let a chat run them without asking, for that chat only; Production connections always ask. At most 200 rows of a query are sent to the service.
 
 ## What is sent
 

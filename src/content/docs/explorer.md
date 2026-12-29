@@ -5,9 +5,9 @@ description: "Find tables, search everywhere and draw the relationships."
 
 ## Database explorer
 
-The explorer lists the databases of a server and, for each schema, its tables, views, routines and sequences. Expand a table to see its columns, keys, indexes, checks and triggers.
+For each schema, the explorer lists its tables, views, routines and sequences. On PostgreSQL, MySQL, SQL Server and ClickHouse it also lists the databases of the server. Expand a table to see its columns, keys, indexes, checks and triggers.
 
-- `F4` opens the data of the selected row, and `Ctrl+B` (`⌘B`) opens its source.
+- `F4` opens the data of the selected table or view, and `Ctrl+B` (`⌘B`) opens its source.
 - Right-click an object for more, such as **Modify Table...** or its `CREATE` statement. Tsukori shows the SQL before it changes anything.
 - The count at the end of a connection's row chooses which databases and schemas are listed.
 - **Explorer Options** hides kinds of objects, shows comments and groups objects by name prefix.

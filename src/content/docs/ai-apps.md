@@ -7,7 +7,7 @@ AI apps that support MCP, such as Claude Code and Codex, can read your databases
 
 ## Connect an app
 
-1. Open **Settings → AI Apps (MCP)** and choose the databases AI apps may read.
+1. Open **Settings → AI Apps (MCP)** turn on access, and choose the databases AI apps may read.
 2. Use the button for Claude Code or Codex. For another app, choose **Copy MCP config** and paste it into its MCP settings.
 3. Start a new session in the AI app, and keep Tsukori open while you use it.
 
@@ -18,7 +18,7 @@ Each tool can be switched off under **Allowed tools**.
 | Tool | Does |
 | --- | --- |
 | `list_connections` | Lists the connections you share |
-| `list_schemas` | Lists the schemas you made visible |
+| `list_schemas` | Lists the schemas of a shared connection, also those hidden in the explorer |
 | `describe_schema` | Lists tables and columns, or one table in detail |
 | `get_object_source` | Reads the definition of an object |
 | `explain_query` | Estimates a `SELECT` without running it |

@@ -26,7 +26,7 @@ Mỗi khối SQL trong câu trả lời có nút để chạy hoặc đưa vào 
 
 ## Truy vấn của trợ lý
 
-Trợ lý có thể xin chạy một câu `SELECT`. Mỗi câu đều chờ bạn cho phép. Bạn có thể cho một cuộc chat tự chạy mà không hỏi, chỉ áp dụng cho cuộc chat đó; kết nối Production luôn hỏi. Mỗi truy vấn gửi tối đa 200 dòng cho dịch vụ.
+Với PostgreSQL, MySQL và SQLite, trợ lý có thể xin chạy một câu `SELECT`. Mỗi câu đều chờ bạn cho phép. Bạn có thể cho một cuộc chat tự chạy mà không hỏi, chỉ áp dụng cho cuộc chat đó; kết nối Production luôn hỏi. Mỗi truy vấn gửi tối đa 200 dòng cho dịch vụ.
 
 ## Những gì được gửi đi
 

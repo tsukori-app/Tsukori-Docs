@@ -9,7 +9,7 @@ The **App sessions** button in the title bar lists your open connections with th
 
 ## Query several connections at once
 
-**Multiple sources** in the same panel runs one read-only `SELECT` over 2 to 12 connections. It works with PostgreSQL, MySQL, SQLite and DuckDB, and needs the DuckDB driver. DuckDB may have to download an extension first; Tsukori asks you to allow it for that run.
+**Multiple sources** in the same panel runs one read-only `SELECT` over 2 to 12 connections. It works with PostgreSQL, MySQL, SQLite and DuckDB, and needs the DuckDB driver. SQLite and DuckDB sources must be database files, without an SSH tunnel. PostgreSQL and MySQL sources cannot use certificate files, a local socket, or SSH together with Verify Full, and PostgreSQL must sign in with a password. DuckDB may have to download an extension first; Tsukori asks you to allow it for that run.
 
 ## Local databases
 
@@ -17,7 +17,7 @@ The **App sessions** button in the title bar lists your open connections with th
 
 ## Debug Oracle procedures
 
-With the experimental Oracle plugin, the panel can debug a procedure: load it, compile it for debugging, then step through it and watch variables.
+With the experimental Oracle plugin, the panel can debug a procedure: load it, compile it for debugging, then step through it and watch variables. It must be a standalone procedure without parameters in your own schema. You need Oracle Instant Client and a connection that is not read-only.
 
 :::caution
 Debugging runs the procedure on the server. It may change data or hold locks.
