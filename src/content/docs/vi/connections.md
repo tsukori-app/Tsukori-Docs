@@ -72,7 +72,7 @@ Lần đầu kết nối tới một server, Tsukori hiện fingerprint của se
 Tab **Tùy chọn** chứa cài đặt cho các phiên của một kết nối:
 
 - **Schema** và **Đối tượng**: mẫu tên mà trình duyệt database hiển thị, ví dụ `public, app_*`. `!tmp_*` để bỏ qua các tên đó.
-- Giao dịch thủ công trong console mới (PostgreSQL, MySQL, SQL Server và SQLite).
+- Giao dịch thủ công trong console mới (PostgreSQL, MySQL, SQL Server và file SQLite).
 - Một phiên chung cho mọi console (PostgreSQL, SQL Server, SQLite và DuckDB). Không dùng cùng lúc với giao dịch thủ công.
 - Chỉ tải cấu trúc khi làm mới.
 - Giữ kết nối và giới hạn thời gian rảnh: số giây giữa hai lần kiểm tra, và số giây không dùng trước khi tự ngắt.

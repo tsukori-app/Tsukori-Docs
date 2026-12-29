@@ -38,7 +38,7 @@ Nhấn `Ctrl+Alt+E` (`⌥⌘E`) để tìm các truy vấn đã chạy, kể c�
 
 ## Giao dịch
 
-Mỗi console có phiên riêng, nên biến, bảng tạm và lệnh `BEGIN` bạn gõ chỉ nằm trong console đó. Các console dùng chung một phiên nếu bạn chọn vậy cho kết nối, hoặc nếu server không cho mở thêm phiên. Chuyển console từ **Tx: Tự động** sang **Tx: Thủ công** để tự commit hoặc rollback. Tính năng này dùng được với PostgreSQL, MySQL, SQL Server và file SQLite. Với ba loại đầu, bạn còn chọn được mức cô lập.
+Mỗi console có phiên riêng, nên biến, bảng tạm và lệnh `BEGIN` bạn gõ chỉ nằm trong console đó. Các console dùng chung một phiên nếu bạn chọn vậy cho kết nối, hoặc, ở **Tx: Tự động**, nếu không mở được thêm phiên. Chuyển console từ **Tx: Tự động** sang **Tx: Thủ công** để tự commit hoặc rollback. Tính năng này dùng được với PostgreSQL, MySQL, SQL Server và file SQLite. Với ba loại đầu, bạn còn chọn được mức cô lập.
 
 Khi bạn đóng console còn giao dịch đang mở, ứng dụng sẽ hỏi trước.
 

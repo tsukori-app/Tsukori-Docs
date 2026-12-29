@@ -72,7 +72,7 @@ The first time you reach a server, Tsukori shows its fingerprint. Compare it wit
 The **Options** tab holds settings for the sessions of one connection:
 
 - **Schemas** and **Objects**: patterns for the names the explorer lists, such as `public, app_*`. `!tmp_*` leaves names out.
-- Manual transactions in new consoles (PostgreSQL, MySQL, SQL Server and SQLite).
+- Manual transactions in new consoles (PostgreSQL, MySQL, SQL Server and SQLite files).
 - One session for all consoles (PostgreSQL, SQL Server, SQLite and DuckDB). It cannot be combined with manual transactions.
 - Load only the structure when you refresh.
 - **Keep Alive** and **Idle Limit**: seconds between checks while idle, and seconds without use until it disconnects.

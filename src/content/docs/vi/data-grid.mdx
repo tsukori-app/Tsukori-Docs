@@ -35,7 +35,7 @@ Gõ điều kiện vào ô `WHERE` hoặc thứ tự vào ô `ORDER BY`, rồi n
 
 Nút **Tx** quyết định khi nào thay đổi được lưu: **Tự động** commit ngay từng thay đổi, còn **Thủ công** chờ bạn bấm **Gửi**.
 
-Nếu trong lúc đó người khác đã sửa cùng ô hoặc xóa dòng, Tsukori không lưu gì và báo cho bạn. Redis và MongoDB không có bước kiểm tra này.
+Nếu trong lúc đó người khác đã sửa cùng ô hoặc xóa dòng, Tsukori không lưu gì và báo cho bạn. Redis, MongoDB và một số kiểu cột, ví dụ số thực dấu phẩy động, không có bước kiểm tra ô bị sửa này.
 
 ### Những gì không sửa được
 

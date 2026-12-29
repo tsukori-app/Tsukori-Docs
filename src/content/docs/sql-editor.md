@@ -38,7 +38,7 @@ Press `Ctrl+Alt+E` (`⌥⌘E`) to search the queries you ran before, including t
 
 ## Transactions
 
-Each console has its own session, so variables, temporary tables and a typed `BEGIN` stay in it. Consoles share a session if you choose that for the connection, or if the server does not allow another one. Switch a console from **Tx: Auto** to **Tx: Manual** to commit or roll back yourself. This works on PostgreSQL, MySQL, SQL Server and SQLite files. On the first three you can also choose the isolation level.
+Each console has its own session, so variables, temporary tables and a typed `BEGIN` stay in it. Consoles share a session if you choose that for the connection, or, in **Tx: Auto**, if another session cannot be opened. Switch a console from **Tx: Auto** to **Tx: Manual** to commit or roll back yourself. This works on PostgreSQL, MySQL, SQL Server and SQLite files. On the first three you can also choose the isolation level.
 
 Closing a console with an open transaction asks first.
 

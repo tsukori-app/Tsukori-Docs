@@ -13,7 +13,7 @@ Chọn **Nhập từ file…** trên thanh công cụ của bảng, hoặc trong
 
 Trong bảng mới, các giá trị như `+84901234567` hoặc `00701` được giữ dạng chữ, vì cột số sẽ làm chúng thay đổi.
 
-Bạn có thể dừng ở lỗi đầu tiên, để `NULL` cho giá trị không hợp, hoặc ghi các dòng bị từ chối ra file. Với bảng đã có, **Tắt index và trigger** giúp nhập nhanh hơn khi dữ liệu lớn. Tùy chọn này tắt trigger trên PostgreSQL, tắt trigger và ràng buộc trên SQL Server, và tạm hoãn cập nhật index không duy nhất trên MySQL. Tất cả trở lại trạng thái cũ khi nhập xong. Nếu không khôi phục được, Tsukori hiện SQL để bạn khôi phục.
+Bạn có thể dừng ở lỗi đầu tiên, để `NULL` cho giá trị không hợp, hoặc ghi các dòng bị từ chối ra file. Với bảng đã có, **Tắt index và trigger** giúp nhập nhanh hơn khi dữ liệu lớn. Tùy chọn này tắt trigger trên PostgreSQL, tắt trigger, khóa ngoại và check trên SQL Server, và tạm hoãn cập nhật index không duy nhất trên MySQL. Tất cả trở lại trạng thái cũ khi nhập xong. Nếu không khôi phục được, Tsukori hiện SQL để bạn khôi phục.
 
 ## Xuất
 
