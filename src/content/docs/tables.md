@@ -51,7 +51,7 @@ Select the object and press `Ctrl+B` (`⌘B`) to open its source. When the datab
 | --- | --- |
 | **Submit Changes to the Server** | Replaces the object with your version |
 | **Compare with the Server** | Shows your version beside the one on the server |
-| **Undo Changes** | Goes back to the source you opened |
+| **Undo Changes** | Drops the changes you did not send and goes back to the last version from the server |
 
 If somebody else changed the object after you opened it, nothing is sent. You can then compare both versions and choose one.
 

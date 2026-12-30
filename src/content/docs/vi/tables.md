@@ -51,7 +51,7 @@ Chọn đối tượng và nhấn `Ctrl+B` (`⌘B`) để mở mã nguồn. Khi 
 | --- | --- |
 | **Gửi thay đổi lên máy chủ** | Thay đối tượng bằng bản của bạn |
 | **So sánh với máy chủ** | Hiện bản của bạn cạnh bản trên máy chủ |
-| **Hoàn tác thay đổi** | Trở lại mã nguồn lúc mở |
+| **Hoàn tác thay đổi** | Bỏ các thay đổi chưa gửi và trở lại bản gần nhất lấy từ máy chủ |
 
 Nếu người khác đã sửa đối tượng sau khi bạn mở, không có gì được gửi. Bạn có thể so sánh hai bản và chọn một.
 

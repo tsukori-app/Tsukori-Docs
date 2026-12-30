@@ -11,7 +11,7 @@ Chọn **Nhập từ file…** trên thanh công cụ của bảng, hoặc trong
 
 1. Thêm một hoặc nhiều file. Mỗi file vào một bảng mới riêng, hoặc tất cả vào bảng đang mở.
 2. Kiểm tra mã hóa, ký tự phân cách và cách ghép cột của file với cột của bảng. Với bảng mới, Tsukori đọc mọi dòng để chọn kiểu cột. Bạn có thể sửa câu `CREATE TABLE` trước khi chạy.
-3. Bắt đầu nhập. File bị lỗi không làm dừng các file khác: nó ở lại trong hộp thoại để bạn sửa và chạy lại.
+3. Bắt đầu nhập. File bị lỗi không làm dừng các file khác, trừ khi bạn bật **Dừng khi lỗi**. File đó ở lại trong hộp thoại để bạn sửa và chạy lại.
 
 Trong bảng mới, các giá trị như `+84901234567` hoặc `00701` được giữ dạng chữ, vì cột số sẽ làm chúng thay đổi.
 
@@ -25,7 +25,7 @@ Trong bảng mới, các giá trị như `+84901234567` hoặc `00701` được 
 | **Chuỗi NULL** | Đoạn chữ trong file có nghĩa là `NULL` |
 | **Giá trị không chuyển được thì để NULL** | Lưu `NULL` khi giá trị không hợp với cột |
 | **Ghi dòng lỗi ra file** | Lưu lại các dòng bị từ chối |
-| **Dừng khi lỗi** | Kết thúc việc nhập ở lỗi đầu tiên |
+| **Dừng khi lỗi** | Kết thúc việc nhập khi một file bị lỗi |
 
 Cạnh mỗi cột của bảng, chọn cột của file dùng để điền, hoặc **(bỏ qua)**.
 

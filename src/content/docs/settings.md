@@ -27,7 +27,7 @@ The app is available in English, Vietnamese, Japanese, Korean, Chinese (Simplifi
 
 - **Line numbers**, **Minimap** and **Soft Word Wrap in SQL Editor** are on by default.
 - **When Running without a Selection** decides [what runs](/sql-editor/#run-sql).
-- **Run a script in one transaction** undoes earlier statements when a later one fails.
+- **Run a script in one transaction** undoes earlier statements when a later one fails, [where the database allows it](/sql-editor/#run-sql).
 
 ### Code Completion
 

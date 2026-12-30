@@ -27,7 +27,7 @@ Cài đặt được lưu trên máy bạn và thuộc về [dự án](/vi/proje
 
 - **Số dòng**, **Bản đồ thu nhỏ** và **Tự xuống dòng trong trình soạn SQL** được bật sẵn.
 - **Khi chạy mà không chọn đoạn nào** quyết định [phần nào được chạy](/vi/sql-editor/#chạy-sql).
-- **Chạy script trong một giao dịch** hoàn tác các câu trước khi một câu sau bị lỗi.
+- **Chạy script trong một giao dịch** hoàn tác các câu trước nếu một câu sau bị lỗi, [khi database cho phép](/vi/sql-editor/#chạy-sql).
 
 ### Tự động hoàn thành
 

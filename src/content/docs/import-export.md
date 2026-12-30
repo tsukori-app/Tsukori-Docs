@@ -11,7 +11,7 @@ Choose **Import from file…** in the table toolbar, or in the right-click menu 
 
 1. Add one file or several. Each goes into its own new table, or all go into the open one.
 2. Check the encoding, the separator and how the file's columns map to the table. For a new table, Tsukori reads every row to choose the column types. You can edit the `CREATE TABLE` statement first.
-3. Start the import. A file that fails does not stop the others: it stays in the dialog, so you can correct it and run it again.
+3. Start the import. A file that fails does not stop the others, unless you turn on **Stop on error**. It stays in the dialog, so you can correct it and run it again.
 
 Values such as `+84901234567` or `00701` stay text in a new table, because a number column would change them.
 
@@ -25,7 +25,7 @@ Values such as `+84901234567` or `00701` stay text in a new table, because a num
 | **NULL text** | The text in the file that means `NULL` |
 | **Insert inconvertible values as NULL** | Stores `NULL` when a value does not fit the column |
 | **Write errors to file** | Saves the rows that were refused |
-| **Stop on error** | Ends the import at the first error |
+| **Stop on error** | Ends the import when a file fails |
 
 Beside each column of the table, choose the column of the file that fills it, or **(skip)**.
 
