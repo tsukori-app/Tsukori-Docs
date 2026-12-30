@@ -1,6 +1,6 @@
 ---
 title: "Data grid"
-description: "Browse, edit, import and export table data."
+description: "Browse, filter and edit table data."
 ---
 
 import { Steps } from "@astrojs/starlight/components";
@@ -9,7 +9,11 @@ Open a table from the explorer, or press `Ctrl+P` (`⌘P`) and type its name.
 
 ## Filter and sort
 
-Type a condition in the `WHERE` box or an order in `ORDER BY`, then press `Ctrl+Enter` (`⌘↵`). Both boxes offer autocomplete.
+Type a condition in the `WHERE` box or an order in `ORDER BY`, then press `Ctrl+Enter` (`⌘↵`). Both boxes offer autocomplete. `Shift+Enter` starts a new line in `WHERE`.
+
+- Right-click a cell and choose **Filter by** to add a condition for its value.
+- The filter in a column header shows or hides values of the loaded page only.
+- `Ctrl+F` (`⌘F`) searches the loaded rows.
 
 ## Edit data
 
@@ -17,7 +21,7 @@ Type a condition in the `WHERE` box or an order in `ORDER BY`, then press `Ctrl+
 
 1. **Change cells**
 
-   Press `Enter` and type. Add a row with `Alt+Insert` (`⌘N`), or delete the selected rows with `Ctrl+Del` (`⌘⌫`).
+   Press `Enter` and type. Add a row with `Alt+Insert` (`⌘N`), or delete the selected rows with `Ctrl+Del` (`⌘⌫`). `Ctrl+Z` (`⌘Z`) undoes an edit that is not submitted.
 
 2. **Review**
 
@@ -31,18 +35,33 @@ Type a condition in the `WHERE` box or an order in `ORDER BY`, then press `Ctrl+
 
 The **Tx** switch decides when changes are saved: **Auto** commits each change at once, and **Manual** waits for **Submit**.
 
+If someone else changed the same cell or deleted the row in the meantime, nothing is saved and Tsukori tells you. Redis, MongoDB and a few column types, such as floating-point numbers, do not have this check for changed cells.
+
+### What cannot be edited
+
+- Views, and tables of an engine without grid editing, such as ClickHouse.
+- Columns the database fills itself: computed columns, `GENERATED ALWAYS AS IDENTITY`, and SQL Server identity and `rowversion` columns.
+- Query results without every primary-key column of the table, or with `DISTINCT`, `GROUP BY` or `HAVING`.
+- Anything on a read-only connection.
+
+MongoDB servers without transactions save changes one by one. If one fails, the message says how many were saved.
+
+## Columns and rows
+
+- Right-click a column header to pin it to the left, hide it or move it. `Ctrl+F12` (`⌘F12`) opens the list of columns.
+- Hold `Alt` to see column comments in place of names, or keep them on in the options menu.
+- The menu of rows per page also takes a number of your own.
+- **Auto Refresh** reloads the table every few seconds or minutes. It waits while you edit, and turns off after three failures.
+- The history button lists each load and submit of this session with its SQL and time.
+
 ## Views
 
-Switch between **Table**, **Transpose**, **Text** and **Tree**. You can also color cells by value, or chart the loaded rows.
-
-## Import
-
-Import `.csv`, `.tsv`, `.txt`, `.xlsx`, `.xlsm`, `.xls` and `.ods` files into an existing table or a new one. Check how the file's columns map to the table before you start.
-
-## Export
-
-Export a whole table as CSV, TSV, JSON, SQL `INSERT` statements or Markdown.
+**View as** switches between **Table**, **Transpose**, **Text** and **Tree**. You can also color cells by value. For Redis and Valkey, the **Keys** view shows keys in a tree and edits strings, hashes, lists, sets, sorted sets and streams.
 
 ## Follow foreign keys
 
-Right-click a cell to go to the row it refers to, or to the rows that refer to it. `Ctrl+Shift+E` (`⌘⇧E`) draws the schema as an ER diagram.
+Right-click a cell and choose **Go to** to open the row it refers to, or the rows that refer to it.
+
+## Import and export
+
+See [Import, export and copy](/import-export/).

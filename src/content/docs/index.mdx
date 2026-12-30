@@ -10,7 +10,7 @@ Tsukori is a desktop app for browsing, querying and editing databases on Windows
 <CardGrid>
   <LinkCard title="Install" href="/installation/" description="Packages and first launch." />
   <LinkCard title="Connect" href="/connections/" description="Add a database, TLS and SSH tunnels." />
-  <LinkCard title="Write SQL" href="/sql-editor/" description="Autocomplete, formatting and the lock linter." />
+  <LinkCard title="Write SQL" href="/sql-editor/" description="Autocomplete, problems, results and transactions." />
   <LinkCard title="Edit data" href="/data-grid/" description="Change cells and review before you commit." />
 </CardGrid>
 
@@ -21,12 +21,14 @@ Each engine is a plugin that you install when you need it.
 | Database | Notes |
 | --- | --- |
 | PostgreSQL | Includes hosted services that speak the PostgreSQL protocol |
-| SQLite | Local `.db` and `.sqlite` files |
+| SQLite | Local files |
 | MySQL | MariaDB too |
 | SQL Server | Azure SQL too |
-| ClickHouse | |
-| DuckDB | |
+| ClickHouse | Rows cannot be edited in the grid |
+| DuckDB | Also CSV and Parquet files |
 | Redis | Valkey too |
 | MongoDB | |
+
+Experimental plugins exist for CockroachDB, Redshift, Oracle, Snowflake, BigQuery, Cassandra and DynamoDB. They cannot edit rows in the grid. Snowflake and BigQuery may cost money per query, so Tsukori shows the estimated scan and asks before each one.
 
 Need another engine? [Write a plugin](/plugins/overview/) in any language.

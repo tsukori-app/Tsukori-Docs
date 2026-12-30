@@ -10,8 +10,7 @@ Rust plugins can import `db-plugin-protocol` directly to reuse all framing helpe
 ```rust
 use db_plugin_protocol::{
     DriverCapabilities, HandshakeResult, PROTOCOL_VERSION, RpcError, RpcRequest,
-    RpcRequestEnvelope, RpcResponseEnvelope, ShutdownResult, WireFormat, error_codes,
-    read_frame, write_frame,
+    RpcResponseEnvelope, ShutdownResult, WireFormat, error_codes, read_request, write_frame,
 };
 use tokio::io::{BufReader, stdin, stdout};
 
@@ -21,9 +20,13 @@ async fn main() -> anyhow::Result<()> {
     let writer = std::sync::Arc::new(tokio::sync::Mutex::new(stdout()));
 
     loop {
-        let envelope: RpcRequestEnvelope = match read_frame(&mut reader, WireFormat::MsgPack).await
-        {
-            Ok(env) => env,
+        let envelope = match read_request(&mut reader, WireFormat::MsgPack).await {
+            Ok(Ok(env)) => env,
+            // An unknown method or bad params: the reply is ready to send.
+            Ok(Err(reply)) => {
+                write_frame(&mut *writer.lock().await, WireFormat::MsgPack, &*reply).await?;
+                continue;
+            }
             Err(err) if err.is_eof() => break,
             Err(err) => return Err(err.into()),
         };
@@ -194,16 +197,18 @@ def handle(req: dict) -> None:
     req_id = req.get("id", 0)
     method = req.get("method", "")
     params = req.get("params") or {}
-    if method == "handshake":
-        send({"id": req_id, "ok": True, "result": {"protocol_version": 1, "plugin_id": "community.py", "engine_id": "community.py", "plugin_version": "0.1.0", "capabilities": {"schemas": False, "enums": False, "transactions": False, "inline_editing": False, "modify_table_ddl": False, "visual_explain": False, "lock_linter": False, "rls_simulator": False, "live_diagnostics": False, "query_cancellation": False, "is_file_based": False, "view_mode": "sql"}}})
-    elif method == "shutdown":
-        send({"id": req_id, "ok": True, "result": {"ok": True}})
-        sys.exit(0)
+    if method == "handshake" and params.get("protocol_version") != 2:
+        send({"id": req_id, "ok": False, "error": {"code": "protocol_mismatch", "message": "This plugin needs protocol version 2"}})
+    elif method == "handshake":
+        send({"id": req_id, "ok": True, "result": {"protocol_version": 2, "plugin_id": "community.py", "engine_id": "community.py", "plugin_version": "0.1.0", "capabilities": {"schemas": False, "enums": False, "transactions": False, "inline_editing": False, "modify_table_ddl": False, "visual_explain": False, "rls_simulator": False, "live_diagnostics": False, "query_cancellation": False, "is_file_based": False, "view_mode": "sql"}}})
     else:
         send({"id": req_id, "ok": False, "error": {"code": "unsupported", "message": f"Unsupported method: {method}"}})
 
 for raw_line in sys.stdin:
     if raw_line.strip():
         req = json.loads(raw_line)
+        if req.get("method") == "shutdown":
+            send({"id": req.get("id", 0), "ok": True, "result": {"ok": True}})
+            break
         threading.Thread(target=handle, args=(req,), daemon=True).start()
 ```

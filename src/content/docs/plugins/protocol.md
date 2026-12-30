@@ -31,14 +31,13 @@ Recommended for compiled binaries (Rust, Go, C++, Zig).
 Recommended for zero-dependency Node.js, Python, Deno, or shell-prototyped plugins.
 
 ```text
-{"id":1,"method":"handshake","params":{"protocol_version":1,"app_version":"0.1.0"}}\n
-{"id":1,"ok":true,"result":{"protocol_version":1,"plugin_id":"community.example",...}}\n
+{"id":1,"method":"handshake","params":{"protocol_version": 2,"app_version":"0.1.0"}}\n
+{"id":1,"ok":true,"result":{"protocol_version": 2,"plugin_id":"community.example",...}}\n
 ```
 
 - Exactly one compact UTF-8 JSON object per line terminated by `\n` (`0x0A`).
 - Must not contain raw embedded newlines inside the serialized frame.
 - Flush `stdout` after every line (in Python, pass `flush=True` or run with `python3 -u`).
-
 
 ## RPC Envelopes & Error Codes
 
@@ -95,26 +94,33 @@ Error:
 | `connection_failed` | Network, TLS, authentication, or local file error during `test_connection` or `connect`. |
 | `query_failed` | SQL syntax error, constraint violation, permission error, or runtime execution error. |
 | `query_cancelled` | An in-flight query was cancelled via `cancel_running_query`. |
-| `unsupported` | Optional method (e.g. `cancel_running_query`) not supported by this engine. |
+| `unsupported` | Unknown method, or an optional one (e.g. `cancel_running_query`) this engine does not have. |
 | `invalid_params` | Missing or malformed RPC parameters or JSON frame. |
 | `internal_error` | Unexpected internal panic/exception inside the plugin. |
 
-
-## Protocol v1 RPC Methods (All 13 Methods)
+## Protocol v2 RPC Methods
 
 | # | Method | Required? | `params` Shape | `result` Shape |
 | --- | --- | --- | --- | --- |
 | 1 | `handshake` | **Yes** | `{ protocol_version, app_version }` | `{ protocol_version, plugin_id, engine_id, plugin_version, capabilities }` |
-| 2 | `test_connection` | **Yes** | `{ profile, password }` | `{ server_version, latency_ms }` |
-| 3 | `connect` | **Yes** | `{ profile, password }` | `{ connected, server_version }` |
+| 2 | `test_connection` | **Yes** | `{ profile, password, tunnel? }` | `{ server_version, latency_ms }` |
+| 3 | `connect` | **Yes** | `{ profile, password, tunnel? }` | `{ connected, server_version }` |
 | 4 | `load_schema` | **Yes** | `{}` | [`SchemaOverview`](/plugins/types/#schemaoverview) |
 | 5 | `fetch_table_page` | **Yes** | [`TablePageRequest`](/plugins/types/#tablepagerequest) | [`ColumnarResult`](/plugins/types/#columnarresult--columnbuffer) |
-| 6 | `execute_sql` | **Yes** | `{ sql }` | [`ColumnarResult`](/plugins/types/#columnarresult--columnbuffer) |
+| 6 | `execute_sql` | **Yes** | `{ sql, max_rows? }` | [`ColumnarResult`](/plugins/types/#columnarresult--columnbuffer) with `cursor_id?` |
 | 7 | `commit_staged_sql` | **Yes** | `{ sql }` | `{ message }` |
 | 8 | `cancel_running_query` | Recommended | `{ target_request_id? }` | `{ message }` |
-| 9 | `shutdown` | **Yes** | `{}` | `{ ok: true }` |
+| 9 | `open_session` | Recommended | `{ database? }` | `{ session_id }` |
+| 10 | `close_session` | With `open_session` | `{}` | `{}` |
+| 11 | `fetch_more` | With `cursor_id` | `{ cursor_id, max_rows }` | [`ColumnarResult`](/plugins/types/#columnarresult--columnbuffer) with `cursor_id?` |
+| 12 | `close_cursor` | With `cursor_id` | `{ cursor_id }` | `{}` |
+| 13 | `object_source` | With the `object_source` flag | `{ object }` | `{ source }` |
+| 14 | `shutdown` | **Yes** | `{}` | `{ ok: true }` |
+| 15 | `estimate_query` | Metered engines | `{ sql }` | Unsigned 64-bit byte count |
+| 16 | `execute_approved` | Metered engines | `{ sql, estimated_bytes }` | `ColumnarResult` |
+| 17 | `debug_procedure` | Oracle debugger | `{ action }` | `{ text, line, paused }` |
 
-Unsupported optional methods MUST return `{ "ok": false, "error": { "code": "unsupported", "message": "..." } }` rather than crashing or hanging.
+Unsupported optional methods, and any method your plugin does not know, MUST return `{ "ok": false, "error": { "code": "unsupported", "message": "..." } }` rather than crashing or hanging. Read `id` and `method` before `params`: newer apps send methods your plugin has never seen, and a request without a reply waits forever.
 
 ### Detailed Method Contracts
 
@@ -123,12 +129,12 @@ Sent immediately after the host spawns the plugin process.
 
 - **Params:**
   ```json
-  { "protocol_version": 1, "app_version": "0.1.0" }
+  { "protocol_version": 2, "app_version": "0.1.0" }
   ```
 - **Result:**
   ```json
   {
-    "protocol_version": 1,
+    "protocol_version": 2,
     "plugin_id": "community.example",
     "engine_id": "community.example",
     "plugin_version": "0.1.0",
@@ -148,6 +154,8 @@ Tests connectivity without keeping a long-lived session open (the host spawns an
   { "server_version": "PostgreSQL 16.4", "latency_ms": 14.2 }
   ```
 
+When the host opened an SSH tunnel, `tunnel` is `{ "host", "port" }`. Dial that address instead of the one in `profile`, and keep `profile.host` as the name for TLS checks. The same holds for `connect`.
+
 #### 3. `connect`
 Establishes the dedicated connection owned by this subprocess for its remaining lifetime.
 
@@ -159,6 +167,7 @@ Establishes the dedicated connection owned by this subprocess for its remaining 
   ```json
   { "connected": true, "server_version": "PostgreSQL 16.4" }
   ```
+- **Missing file (optional):** a file-based plugin that does not want to create a database at a mistyped path fails with `The database file does not exist: <path>`. The app then asks the user, and connects again with `extra_options.create_file` set to `"true"` when a new file is wanted. The option is never saved.
 
 #### 4. `load_schema`
 Introspects schemas/databases, tables/collections, columns, primary/foreign keys, enums, indexes, and RLS policies.
@@ -193,6 +202,8 @@ Executes arbitrary SQL or engine command text from the Workbench editor.
   ```
 - **Result:** [`ColumnarResult`](/plugins/types/#columnarresult--columnbuffer)
 
+With `max_rows`, a query with more rows than that can return only the first ones; see [Large results](/plugins/types/#large-results). A plugin that ignores it returns every row, as before.
+
 #### 7. `commit_staged_sql`
 Executes a transactional DML batch generated by Tsukori's Staged Diffs engine (e.g. `BEGIN; UPDATE ...; INSERT ...; COMMIT;`). If any statement fails, the entire batch MUST roll back atomically.
 
@@ -218,8 +229,31 @@ Requests immediate cancellation of an in-flight query on this connection. Sent *
   { "message": "Cancelled query request #4." }
   ```
 
-#### 9. `shutdown`
+#### `object_source`
+Returns the SQL that created a view, routine, trigger or sequence. The app asks when the user opens the object, so `load_schema` does not need to read it.
+
+- **Params:**
+  ```json
+  { "object": { "kind": "function", "schema": "public", "name": "total", "table": "", "signature": "order_id integer" } }
+  ```
+  `kind` is `view`, `materialized_view`, `function`, `procedure`, `trigger` or `sequence`. `table` is the table of a trigger. `signature` is the one `load_schema` returned, which tells functions of one name apart.
+- **Result:**
+  ```json
+  { "source": "CREATE OR REPLACE FUNCTION public.total(order_id integer) ..." }
+  ```
+
+#### 14. `shutdown`
 Gracefully closes the database connection, flushes the response, and exits the subprocess with exit code `0`.
 
 - **Params:** `{}`
 - **Result:** `{ "ok": true }`
+
+---
+
+### Experimental engine methods
+
+The v2 host dispatches these methods only to the matching engine IDs. Every experimental plugin ships with its own `plugin.json`. Test both NDJSON and MessagePack with the shared protocol suite before publishing a build.
+
+- `snowflake` and `bigquery` use an OAuth access token in the password field. The host requests an estimate for a single read-only statement, shows the bytes and asks for confirmation. An estimate is advisory. Keep only the latest estimate per session and consume it on the next execution attempt. Reject different SQL, a different byte count or an estimate aged 120 seconds or more. Reject direct SQL, grid reads and staged writes. Automatic refresh is unavailable.
+- `cassandra` and `dynamodb` accept one table name or `SELECT * FROM table`. Return JSON documents. Keep native continuation tokens inside the plugin and expose an opaque cursor to the host. Table browsing starts at offset zero and advances in order. No joins, sorting, server filters or writes. DynamoDB uses AWS CLI v2 with a local profile and region. Scans can incur charges.
+- `oracle` requires a separately installed Instant Client. For `debug_procedure`, use an action such as `{"Source":"MY_PROC"}`, `{"Compile":"MY_PROC"}`, `{"Start":{"name":"MY_PROC","points":[4,9]}}` or `{"Watch":"TOTAL"}`. Unit actions are strings: `"Over"`, `"Into"`, `"Out"`, `"Resume"` or `"Stop"`. Lines start at one. Zero means no source line. Only standalone, parameterless procedures in the connected user's schema are supported for execution. Require confirmation for compilation and execution. A read-only connection allows only source lookup and stop. Stop both sessions on close or error. Procedure side effects may persist if the procedure commits.
