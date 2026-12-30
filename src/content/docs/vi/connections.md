@@ -3,9 +3,33 @@ title: "Kết nối"
 description: "Kết nối trực tiếp tới database hoặc qua SSH tunnel."
 ---
 
-Mở hộp thoại kết nối bằng `Ctrl+Alt+Shift+S` (`⌘;` trên macOS). Điền các trường, hoặc dán một URL kết nối rồi chọn **Phân tích** để tự điền. **Kiểm tra kết nối** thử thông tin mà không lưu.
+Mở hộp thoại kết nối bằng `Ctrl+Alt+Shift+S` (`⌘;` trên macOS), hoặc bằng **Thêm nguồn dữ liệu mới** trong menu **+** của trình duyệt.
 
-Trong danh sách, nhấp một lần để chọn và nhấp đúp để kết nối. Bạn cũng có thể nhân bản, di chuyển, xóa kết nối đang chọn, hoặc chép URL không kèm mật khẩu. **Áp dụng** lưu thay đổi mà không kết nối.
+![Hộp thoại kết nối ở tab Chung](../../../assets/screens/vi/connection-general.webp)
+
+## Thêm kết nối
+
+1. Bấm **+** phía trên danh sách.
+2. Chọn **Loại DB**. Nếu chưa cài driver, Tsukori đề nghị cài.
+3. Nhập máy chủ, cổng, người dùng, mật khẩu và database. Bạn cũng có thể dán URL kết nối rồi chọn **Phân tích** để tự điền.
+4. Chọn **Môi trường**: Local, Staging hoặc Production.
+5. Chọn **Kiểm tra kết nối**. Nút này thử thông tin mà không lưu.
+6. Chọn **Lưu & Kết nối**.
+
+Với kết nối đã có, nút cuối là **Cập nhật & Kết nối**. **Áp dụng** lưu thay đổi mà không kết nối.
+
+### Các nút phía trên danh sách
+
+| Nút | Việc làm |
+| --- | --- |
+| **+** | Thêm kết nối |
+| **−** | Xóa kết nối đang chọn và mật khẩu đã lưu của nó. Database không thay đổi |
+| Nhân bản | Chép kết nối để bạn đổi vài thông tin |
+| Liên kết | Chép URL không kèm mật khẩu |
+| Thư mục | Đặt thư mục và màu |
+| **AWS**, **GCP**, **Azure** | Liệt kê [database trên cloud](#database-trên-cloud) |
+
+Trong danh sách, nhấp một lần để chọn và nhấp đúp để kết nối.
 
 ## URL kết nối
 
@@ -43,11 +67,15 @@ Với SQLite và DuckDB, hãy chọn một file. Nếu file không tồn tại, 
 
 ## Môi trường và chế độ chỉ đọc
 
-Gắn nhãn **Local**, **Staging** hoặc **Production** cho từng kết nối. Kết nối Production mặc định chỉ đọc, nên sửa nhầm cũng không ảnh hưởng tới dữ liệu thật. Bạn có thể đặt chỉ đọc cho bất kỳ kết nối nào ở tab **Tùy chọn**, hoặc khóa và mở khóa kết nối đang mở trên thanh tiêu đề.
+Gắn nhãn **Local**, **Staging** hoặc **Production** cho từng kết nối. Kết nối Production mặc định chỉ đọc, nên sửa nhầm cũng không ảnh hưởng tới dữ liệu thật. Bạn có thể đặt chỉ đọc cho bất kỳ kết nối nào ở tab **Tùy chọn**, hoặc khóa và mở khóa kết nối đang mở trên thanh trạng thái.
 
 Kết nối chỉ đọc chỉ chạy những câu lệnh chắc chắn là lệnh đọc. PostgreSQL, MySQL, ClickHouse, SQLite và DuckDB cũng tự từ chối lệnh ghi.
 
 ## TLS
+
+Chọn chế độ ở tab **SSH/SSL**.
+
+![Tab SSH/SSL với các chế độ TLS, file chứng chỉ và SSH tunnel](../../../assets/screens/vi/connection-ssh-ssl.webp)
 
 | Chế độ | Cách hoạt động |
 | --- | --- |
@@ -61,7 +89,12 @@ Nên dùng **Verify Full** cho database kết nối qua internet. Kết nối Po
 
 ## SSH tunnel
 
-Với database nằm sau bastion, mở tab **SSH/SSL** và bật tunnel. Bạn có thể đăng nhập bằng mật khẩu, file private key hoặc SSH agent, và thêm jump host.
+Với database nằm sau bastion:
+
+1. Mở tab **SSH/SSL** và bật **SSH tunnel**.
+2. Nhập máy chủ và người dùng SSH. Đăng nhập bằng mật khẩu, file private key hoặc SSH agent.
+3. Thêm jump host nếu cần.
+4. Chọn **Thử SSH**, rồi **Kiểm tra kết nối**.
 
 Mỗi cấu hình SSH có tên, nên nhiều kết nối dùng chung được. **Thử SSH** chỉ kiểm tra tunnel. Khi kết nối thất bại, thông báo cho biết lỗi nằm ở SSH hay ở database.
 
@@ -69,14 +102,18 @@ Lần đầu kết nối tới một server, Tsukori hiện fingerprint của se
 
 ## Tùy chọn
 
+![Tab Tùy chọn](../../../assets/screens/vi/connection-options.webp)
+
 Tab **Tùy chọn** chứa cài đặt cho các phiên của một kết nối:
 
 - **Schema** và **Đối tượng**: mẫu tên mà trình duyệt database hiển thị, ví dụ `public, app_*`. `!tmp_*` để bỏ qua các tên đó.
-- Giao dịch thủ công trong console mới (PostgreSQL, MySQL, SQL Server và file SQLite).
-- Một phiên chung cho mọi console (PostgreSQL, SQL Server, SQLite và DuckDB). Không dùng cùng lúc với giao dịch thủ công.
-- Chỉ tải cấu trúc khi làm mới.
-- Giữ kết nối và giới hạn thời gian rảnh: số giây giữa hai lần kiểm tra, và số giây không dùng trước khi tự ngắt.
+- **Console mới dùng giao dịch thủ công** (PostgreSQL, MySQL, SQL Server và file SQLite).
+- **Mọi console dùng chung một phiên** (PostgreSQL, SQL Server, SQLite và DuckDB). Không dùng cùng lúc với giao dịch thủ công.
+- **Chỉ nạp cấu trúc khi bấm làm mới**: Tsukori hiện những gì đã đọc trước đó cho tới khi bạn làm mới.
+- **Giữ kết nối** và **Giới hạn rảnh**: số giây giữa hai lần kiểm tra, và số giây không dùng trước khi tự ngắt.
 - **Múi giờ** (PostgreSQL và MySQL) và **SQL khởi động**, áp dụng cho mỗi phiên mới. Chúng chỉ hiện khi driver hỗ trợ.
+
+![Tab Nâng cao với các tùy chọn mà driver PostgreSQL biết](../../../assets/screens/vi/connection-advanced.webp)
 
 Tab **Nâng cao** nhận các cài đặt phiên như `statement_timeout`, `sql_mode` hoặc `busy_timeout`, và gợi ý những tên mà driver biết. Đừng ghi mật khẩu vào hai tab này, vì nội dung được lưu không mã hóa.
 

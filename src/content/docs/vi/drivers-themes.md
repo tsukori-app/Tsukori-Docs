@@ -7,6 +7,10 @@ Driver database và giao diện màu đều là plugin. Mở **Cài đặt → P
 
 ## Cài và cập nhật
 
+![Danh sách plugin](../../../assets/screens/vi/settings-plugins.webp)
+
+Gõ vào ô tìm để tìm plugin, hoặc chỉ hiện plugin đã cài hay chưa cài.
+
 Chọn **Cài đặt** cạnh một plugin. Driver mới dùng được ngay, không cần khởi động lại. Nếu bạn mở kết nối mà chưa có driver, Tsukori đề nghị cài.
 
 **Kiểm tra cập nhật** tìm phiên bản mới, và plugin chính thức có thể tự cập nhật. Nếu cập nhật lỗi, phiên bản đang cài vẫn được giữ.

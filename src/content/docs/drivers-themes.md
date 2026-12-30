@@ -7,6 +7,10 @@ Database drivers and color themes are plugins. Open **Settings → Database Plug
 
 ## Install and update
 
+![The list of plugins](../../assets/screens/en/settings-plugins.webp)
+
+Type in the search box to find a plugin, or show only those that are installed or not installed.
+
 Select **Install** next to a plugin. A new driver works at once, without a restart. If you open a connection whose driver is missing, Tsukori offers to install it.
 
 **Check for Updates** looks for newer versions, and official plugins can update by themselves. If an update fails, the installed version stays.

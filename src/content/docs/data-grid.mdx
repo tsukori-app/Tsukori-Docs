@@ -7,13 +7,47 @@ import { Steps } from "@astrojs/starlight/components";
 
 Open a table from the explorer, or press `Ctrl+P` (`⌘P`) and type its name.
 
+![The table products with two changed cells](../../assets/screens/en/grid-edit.webp)
+
+## Toolbar
+
+From left to right:
+
+| Button | Does |
+| --- | --- |
+| First, previous, next and last page | Moves through the table. The menu between them sets the rows per page, or a number of your own |
+| **Refresh** | Loads the page again |
+| **Auto Refresh** | Loads it every few seconds or minutes. It waits while you edit, and turns off after three failures |
+| **Query History** | Lists the recent loads and submits of this table with their SQL and time |
+| Stop | Stops loading |
+| **Add New Row**, **Delete Selected Row** | Marks rows to add or delete |
+| **Revert Changes** | Drops the changes that are not submitted |
+| **Preview SQL** | Shows the statements before they run |
+| **Submit** | Saves the changes |
+| **Tx** | **Auto** or **Manual**. See [Edit data](#edit-data) |
+| **DDL** | Copies the `CREATE TABLE` statement or opens it in a console |
+| **Search in Data** | Searches the loaded rows |
+| Export format, **Export Data** | [Saves or copies the data](/import-export/#export) |
+| **Import from file…** | [Adds rows from a file](/import-export/#import-files) |
+| **Copy Table To…** | [Copies the table to another connection](/import-export/#copy-a-table-to-another-connection) |
+| Columns | Chooses [which columns are shown](#columns-and-rows) |
+| **View as** | Changes [how the data is shown](#views) |
+| **Options** | Clears the filter and order, or shows comments as column names |
+| **Record, Value and Aggregates** | Opens the [panel beside the grid](/charts-values/#the-panel-beside-the-grid) |
+
 ## Filter and sort
 
 Type a condition in the `WHERE` box or an order in `ORDER BY`, then press `Ctrl+Enter` (`⌘↵`). Both boxes offer autocomplete. `Shift+Enter` starts a new line in `WHERE`.
 
+![A condition in the WHERE box with suggestions](../../assets/screens/en/where.webp)
+
 - Right-click a cell and choose **Filter by** to add a condition for its value.
-- The filter in a column header shows or hides values of the loaded page only.
+- The arrows in a column header sort by that column.
 - `Ctrl+F` (`⌘F`) searches the loaded rows.
+
+The funnel in a column header lists the values of the loaded page with how often each appears, up to 200 at a time. Type to find others. Clear the ones you want to hide. It does not look at other pages; use `WHERE` for that.
+
+![The filter of the column status with its values](../../assets/screens/en/column-filter.webp)
 
 ## Edit data
 
@@ -25,17 +59,35 @@ Type a condition in the `WHERE` box or an order in `ORDER BY`, then press `Ctrl+
 
 2. **Review**
 
-   Changed cells are highlighted. Open the preview to read the exact SQL.
+   Changed cells are highlighted. **Preview SQL** shows the exact statements.
+
+   ![The preview with two UPDATE statements in a transaction](../../assets/screens/en/preview-sql.webp)
 
 3. **Submit**
 
-   **Submit** runs the changes. **Discard** drops them.
+   **Submit** in the toolbar, or **Commit Transaction** in the preview, saves the changes. **Revert Changes** drops them.
 
 </Steps>
 
-The **Tx** switch decides when changes are saved: **Auto** commits each change at once, and **Manual** waits for **Submit**.
+The **Tx** switch decides when changes are saved: **Auto** saves a change when you finish typing and leave a new row, and **Manual**, the default, waits for **Submit**.
 
 If someone else changed the same cell or deleted the row in the meantime, nothing is saved and Tsukori tells you. Redis, MongoDB and a few column types, such as floating-point numbers, do not have this check for changed cells.
+
+### Menu of a cell
+
+![The right-click menu of a cell](../../assets/screens/en/cell-menu.webp)
+
+| Item | Does |
+| --- | --- |
+| **Copy Value** | Copies the cell |
+| **Copy Selection with Header** | Copies the selected cells with the column names |
+| **Copy Rows As** | Copies rows as CSV, JSON, SQL and other formats |
+| **Filter by** | Adds a condition for this value |
+| **Go to** | Follows a [foreign key](#follow-foreign-keys), or jumps to a row or column |
+| **Edit Cell Inline**, **Set NULL** | Changes the cell |
+| **Show Record**, **Open in Cell Editor** | Opens the row or the value in the panel beside the grid |
+| **Duplicate Row to New (+)** | Adds a row with the same values |
+| **Delete Row (Stage)** | Marks the row. It is deleted when you submit |
 
 ### What cannot be edited
 
@@ -49,14 +101,27 @@ MongoDB servers without transactions save changes one by one. If one fails, the 
 ## Columns and rows
 
 - Right-click a column header to pin it to the left, hide it or move it. `Ctrl+F12` (`⌘F12`) opens the list of columns.
+- Drag the edge of a header to change its width. The menu of the header can fit it to the values.
 - Hold `Alt` to see column comments in place of names, or keep them on in the options menu.
-- The menu of rows per page also takes a number of your own.
-- **Auto Refresh** reloads the table every few seconds or minutes. It waits while you edit, and turns off after three failures.
-- The history button lists each load and submit of this session with its SQL and time.
+
+![The list of columns](../../assets/screens/en/column-list.webp)
+
+In the list, the eye shows or hides a column and the pin keeps it at the left. You can also show all columns, reset their order or fit all widths.
 
 ## Views
 
-**View as** switches between **Table**, **Transpose**, **Text** and **Tree**. You can also color cells by value. For Redis and Valkey, the **Keys** view shows keys in a tree and edits strings, hashes, lists, sets, sorted sets and streams.
+![The View as menu](../../assets/screens/en/view-as.webp)
+
+| View | Shows |
+| --- | --- |
+| **Table** | Rows and columns |
+| **Transpose** | Rows as columns, for tables with many columns |
+| **Text** | The rows as plain text |
+| **Tree** | Nested values, such as JSON, as branches |
+
+**Table Coloring** colors cells by value: the whole table, each column on its own, or only booleans. **Show Chart** [draws the rows](/charts-values/#charts).
+
+For Redis and Valkey, the **Keys** view shows keys in a tree and edits strings, hashes, lists, sets, sorted sets and streams.
 
 ## Follow foreign keys
 

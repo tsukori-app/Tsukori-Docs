@@ -7,14 +7,22 @@ Trợ lý AI là tùy chọn và tắt cho tới khi bạn bật.
 
 ## Thiết lập
 
+![Trang Trợ lý AI trong phần cài đặt](../../../assets/screens/vi/settings-ai.webp)
+
 Mở **Cài đặt → Trợ lý AI**, bật trợ lý và chọn dịch vụ:
 
 - **Trên máy bạn:** Ollama hoặc LM Studio. Không có gì rời khỏi máy.
 - **Bằng API key của bạn:** Claude, ChatGPT (OpenAI), Gemini, OpenRouter, hoặc dịch vụ bất kỳ có địa chỉ tương thích OpenAI. Key được lưu trong keychain của hệ điều hành.
 
+Nhập địa chỉ, hoặc nhập key rồi bấm **Lưu key**. Sau đó bấm **Kiểm tra kết nối** và chọn model.
+
 ## Đặt câu hỏi
 
-Mở chat bằng `Ctrl+Shift+I` (`⇧⌘I`). Trong ô tin nhắn:
+Mở chat bằng `Ctrl+Shift+I` (`⇧⌘I`).
+
+![Khung chat với danh sách lệnh](../../../assets/screens/vi/ai-chat.webp)
+
+Bên dưới ô tin nhắn, bạn chọn kết nối, model, và trợ lý có được chạy truy vấn hay không. Bạn còn chọn được schema khi tab đang mở có nhiều schema. Trong ô tin nhắn:
 
 | Gõ | Để |
 | --- | --- |
