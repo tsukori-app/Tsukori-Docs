@@ -1,5 +1,6 @@
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
+import starlightImageZoom from "starlight-image-zoom";
 import starlightLinksValidator from "starlight-links-validator";
 
 const repo = "https://github.com/tsukori-app/Tsukori-Docs";
@@ -29,13 +30,14 @@ export default defineConfig({
         {
           label: "Get started",
           translations: { vi: "Bắt đầu" },
-          items: ["index", "installation", "connections"],
+          items: ["index", "installation", "interface", "connections"],
         },
         {
           label: "Use Tsukori",
           translations: { vi: "Sử dụng Tsukori" },
           items: [
             "explorer",
+            "tables",
             "sql-editor",
             "data-grid",
             "charts-values",
@@ -44,6 +46,7 @@ export default defineConfig({
             "projects-files",
             "sessions",
             "drivers-themes",
+            "settings",
             "shortcuts",
           ],
         },
@@ -64,7 +67,7 @@ export default defineConfig({
           ],
         },
       ],
-      plugins: [starlightLinksValidator({ errorOnFallbackPages: false })],
+      plugins: [starlightImageZoom(), starlightLinksValidator({ errorOnFallbackPages: false })],
     }),
   ],
 });

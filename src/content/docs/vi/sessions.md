@@ -5,7 +5,9 @@ description: "Xem những gì đang chạy, truy vấn nhiều database cùng l�
 
 ## Phiên ứng dụng
 
-Nút **Phiên ứng dụng** trên thanh tiêu đề liệt kê các kết nối đang mở kèm trạng thái từng tab. Tại đây bạn có thể dừng truy vấn, commit hoặc rollback giao dịch đang mở, hoặc ngắt kết nối.
+![Danh sách phiên với một kết nối đang mở và ba console](../../../assets/screens/vi/app-sessions.webp)
+
+Nút **Phiên ứng dụng** ở đầu bên trái thanh trạng thái liệt kê các kết nối đang mở kèm trạng thái từng tab. Tại đây bạn có thể dừng truy vấn, commit hoặc rollback giao dịch đang mở, hoặc ngắt kết nối.
 
 ## Truy vấn nhiều kết nối cùng lúc
 

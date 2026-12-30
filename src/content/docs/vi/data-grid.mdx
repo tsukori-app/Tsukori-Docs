@@ -7,13 +7,47 @@ import { Steps } from "@astrojs/starlight/components";
 
 Mở bảng từ trình duyệt database, hoặc nhấn `Ctrl+P` (`⌘P`) rồi gõ tên bảng.
 
+![Bảng products với hai ô đã sửa](../../../assets/screens/vi/grid-edit.webp)
+
+## Thanh công cụ
+
+Từ trái sang phải:
+
+| Nút | Việc làm |
+| --- | --- |
+| Trang đầu, trước, sau và cuối | Chuyển trang. Menu ở giữa đặt số dòng mỗi trang, hoặc số bạn tự gõ |
+| **Làm mới** | Tải lại trang |
+| **Tự làm mới** | Tải lại sau mỗi vài giây hoặc vài phút. Tính năng này chờ khi bạn đang sửa, và tự tắt sau ba lần lỗi |
+| **Lịch sử truy vấn** | Liệt kê các lần tải và gửi gần đây của bảng này, kèm SQL và thời gian |
+| Dừng | Dừng tải |
+| **Thêm dòng mới**, **Xóa dòng đang chọn** | Đánh dấu dòng cần thêm hoặc xóa |
+| **Hoàn tác thay đổi** | Bỏ các thay đổi chưa gửi |
+| **Xem trước SQL** | Hiện các câu lệnh trước khi chạy |
+| **Gửi** | Lưu các thay đổi |
+| **Tx** | **Tự động** hoặc **Thủ công**. Xem [Sửa dữ liệu](#sửa-dữ-liệu) |
+| **DDL** | Chép câu lệnh `CREATE TABLE` hoặc mở trong console |
+| **Tìm trong dữ liệu** | Tìm trong các dòng đã tải |
+| Định dạng xuất, **Xuất dữ liệu** | [Lưu hoặc sao chép dữ liệu](/vi/import-export/#xuất) |
+| **Nhập từ file…** | [Thêm dòng từ file](/vi/import-export/#nhập-file) |
+| **Chép bảng sang…** | [Chép bảng sang kết nối khác](/vi/import-export/#chép-bảng-sang-kết-nối-khác) |
+| Cột | Chọn [các cột được hiện](#cột-và-dòng) |
+| **Xem dạng** | Đổi [cách hiện dữ liệu](#dạng-xem) |
+| **Tùy chọn** | Xóa lọc và sắp xếp, hoặc hiện comment thay tên cột |
+| **Bản ghi, giá trị và tổng hợp** | Mở [khung bên cạnh lưới](/vi/charts-values/#khung-bên-cạnh-lưới) |
+
 ## Lọc và sắp xếp
 
 Gõ điều kiện vào ô `WHERE` hoặc thứ tự vào ô `ORDER BY`, rồi nhấn `Ctrl+Enter` (`⌘↵`). Cả hai ô đều có gợi ý. `Shift+Enter` xuống dòng trong ô `WHERE`.
 
+![Điều kiện trong ô WHERE kèm gợi ý](../../../assets/screens/vi/where.webp)
+
 - Nhấp chuột phải vào một ô và chọn mục lọc theo cột để thêm điều kiện theo giá trị của ô.
-- Bộ lọc ở tiêu đề cột chỉ hiện hoặc ẩn giá trị trong trang đã tải.
+- Mũi tên ở tiêu đề cột sắp xếp theo cột đó.
 - `Ctrl+F` (`⌘F`) tìm trong các dòng đã tải.
+
+Hình phễu ở tiêu đề cột liệt kê các giá trị trong trang đã tải kèm số lần xuất hiện, tối đa 200 giá trị một lần. Gõ để tìm giá trị khác. Bỏ chọn những giá trị bạn muốn ẩn. Bộ lọc này không xem các trang khác; khi cần, hãy dùng `WHERE`.
+
+![Bộ lọc của cột status với các giá trị](../../../assets/screens/vi/column-filter.webp)
 
 ## Sửa dữ liệu
 
@@ -25,17 +59,35 @@ Gõ điều kiện vào ô `WHERE` hoặc thứ tự vào ô `ORDER BY`, rồi n
 
 2. **Xem lại**
 
-   Các ô đã sửa được tô nổi bật. Mở phần xem trước để đọc chính xác câu SQL.
+   Các ô đã sửa được tô nổi bật. **Xem trước SQL** hiện chính xác các câu lệnh.
+
+   ![Phần xem trước với hai câu UPDATE trong một transaction](../../../assets/screens/vi/preview-sql.webp)
 
 3. **Gửi**
 
-   **Gửi** chạy các thay đổi. **Hủy thay đổi** bỏ chúng đi.
+   **Gửi** trên thanh công cụ, hoặc **Commit transaction** trong phần xem trước, lưu các thay đổi. **Hoàn tác thay đổi** bỏ chúng đi.
 
 </Steps>
 
-Nút **Tx** quyết định khi nào thay đổi được lưu: **Tự động** commit ngay từng thay đổi, còn **Thủ công** chờ bạn bấm **Gửi**.
+Nút **Tx** quyết định khi nào thay đổi được lưu: **Tự động** lưu thay đổi khi bạn gõ xong và rời khỏi dòng mới, còn **Thủ công**, chế độ mặc định, chờ bạn bấm **Gửi**.
 
 Nếu trong lúc đó người khác đã sửa cùng ô hoặc xóa dòng, Tsukori không lưu gì và báo cho bạn. Redis, MongoDB và một số kiểu cột, ví dụ số thực dấu phẩy động, không có bước kiểm tra ô bị sửa này.
+
+### Menu của ô
+
+![Menu chuột phải của một ô](../../../assets/screens/vi/cell-menu.webp)
+
+| Mục | Việc làm |
+| --- | --- |
+| **Sao chép giá trị** | Chép ô |
+| **Chép kèm tiêu đề** | Chép các ô đang chọn cùng tên cột |
+| **Sao chép dòng dạng** | Chép dòng dưới dạng CSV, JSON, SQL và các định dạng khác |
+| **Lọc theo** | Thêm điều kiện theo giá trị này |
+| **Đi tới** | Đi theo [khóa ngoại](#đi-theo-khóa-ngoại), hoặc nhảy tới một dòng hay cột |
+| **Sửa ô tại chỗ**, **Đặt NULL** | Sửa ô |
+| **Xem bản ghi**, **Mở trong trình sửa ô** | Mở dòng hoặc giá trị trong khung bên cạnh lưới |
+| **Nhân đôi thành dòng mới (+)** | Thêm dòng có cùng giá trị |
+| **Xóa dòng (chờ commit)** | Đánh dấu dòng. Dòng bị xóa khi bạn gửi, hoặc ngay lập tức ở **Tx: Tự động** |
 
 ### Những gì không sửa được
 
@@ -49,14 +101,27 @@ Server MongoDB không có giao dịch sẽ lưu từng thay đổi một. Nếu 
 ## Cột và dòng
 
 - Nhấp chuột phải vào tiêu đề cột để ghim sang trái, ẩn hoặc di chuyển cột. `Ctrl+F12` (`⌘F12`) mở danh sách cột.
+- Kéo mép tiêu đề để đổi độ rộng cột. Menu của tiêu đề có thể chỉnh vừa với giá trị.
 - Giữ `Alt` để xem comment thay cho tên cột, hoặc bật cố định trong menu tùy chọn.
-- Menu số dòng mỗi trang cho phép gõ số bạn muốn.
-- **Tự làm mới** tải lại bảng sau mỗi vài giây hoặc vài phút. Tính năng này chờ khi bạn đang sửa, và tự tắt sau ba lần lỗi.
-- Nút lịch sử liệt kê từng lần tải và gửi trong phiên này, kèm SQL và thời gian.
+
+![Danh sách cột](../../../assets/screens/vi/column-list.webp)
+
+Trong danh sách, hình con mắt hiện hoặc ẩn một cột, còn hình ghim giữ cột ở bên trái. Bạn cũng có thể hiện tất cả cột, đặt lại thứ tự hoặc tự căn mọi độ rộng.
 
 ## Dạng xem
 
-**Xem dạng** chuyển giữa **Bảng**, **Chuyển vị**, **Chữ** và **Cây**. Bạn cũng có thể tô màu ô theo giá trị. Với Redis và Valkey, dạng xem khóa hiện các khóa theo cây và sửa được string, hash, list, set, sorted set và stream.
+![Menu Xem dạng](../../../assets/screens/vi/view-as.webp)
+
+| Dạng | Hiện |
+| --- | --- |
+| **Bảng** | Dòng và cột |
+| **Chuyển vị** | Dòng thành cột, hợp với bảng nhiều cột |
+| **Văn bản** | Các dòng dưới dạng chữ thuần |
+| **Cây** | Giá trị lồng nhau, ví dụ JSON, theo nhánh |
+
+**Tô màu bảng** tô ô theo giá trị: toàn bảng, từng cột riêng, hoặc chỉ giá trị boolean. **Hiện biểu đồ** [vẽ các dòng](/vi/charts-values/#biểu-đồ).
+
+Với Redis và Valkey, dạng xem khóa hiện các khóa theo cây và sửa được string, hash, list, set, sorted set và stream.
 
 ## Đi theo khóa ngoại
 

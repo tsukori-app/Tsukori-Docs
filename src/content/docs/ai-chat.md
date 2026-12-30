@@ -7,14 +7,22 @@ The AI assistant is optional and off until you turn it on.
 
 ## Set it up
 
+![The AI Assistant page of the settings](../../assets/screens/en/settings-ai.webp)
+
 Open **Settings → AI Assistant**, turn the assistant on and choose a service:
 
 - **On your computer:** Ollama or LM Studio. Nothing leaves your computer.
 - **With your own API key:** Claude, ChatGPT (OpenAI), Gemini, OpenRouter, or any service with an OpenAI-compatible address. The key is saved in the keychain of the operating system.
 
+Enter the address, or enter your key and select **Save key**. Then select **Test connection** and choose a model.
+
 ## Ask
 
-Open the chat with `Ctrl+Shift+I` (`⇧⌘I`). In the message box:
+Open the chat with `Ctrl+Shift+I` (`⇧⌘I`).
+
+![The chat panel with the list of commands](../../assets/screens/en/ai-chat.webp)
+
+Below the message box you choose the connection, the model, and whether the assistant may run queries. You can also choose the schema when the tab in front has several. In the message box:
 
 | Type | To |
 | --- | --- |

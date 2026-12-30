@@ -7,7 +7,9 @@ Các ứng dụng AI hỗ trợ MCP, ví dụ Claude Code và Codex, có thể �
 
 ## Kết nối ứng dụng
 
-1. Mở **Cài đặt → Ứng dụng AI (MCP)** bật quyền truy cập, rồi chọn các database mà ứng dụng AI được đọc.
+![Trang Ứng dụng AI với các công cụ và database được phép](../../../assets/screens/vi/settings-mcp.webp)
+
+1. Mở **Cài đặt → Ứng dụng AI (MCP)**, bật quyền truy cập, rồi chọn các database mà ứng dụng AI được đọc.
 2. Dùng nút dành cho Claude Code hoặc Codex. Với ứng dụng khác, chọn **Sao chép cấu hình MCP** và dán vào phần cài đặt MCP của ứng dụng đó.
 3. Mở phiên mới trong ứng dụng AI, và để Tsukori mở trong lúc dùng.
 

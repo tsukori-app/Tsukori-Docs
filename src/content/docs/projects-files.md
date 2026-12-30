@@ -5,11 +5,15 @@ description: "Keep work apart, and use SQL files from your folders."
 
 ## Projects
 
-A project has its own connections, settings and consoles. What you had before you made a second one is the default project.
+A project has its own connections, settings and consoles. Only the AI settings are shared by all projects. What you had before you made a second one is the default project.
+
+![The Projects dialog](../../assets/screens/en/projects.webp)
 
 Select the project name in the title bar to create, rename, delete or switch projects. Switching restarts the app, so save your work and let running queries finish first. Deleting a project deletes its local consoles.
 
 ## Files
+
+![The Files panel with three query consoles](../../assets/screens/en/files.webp)
 
 `Alt+4` (`⌘4`) opens the **Files** panel. It lists your query files by connection, and the `.sql` files in folders you attach with **Attach folder**. Removing a folder from the panel does not delete anything on disk.
 

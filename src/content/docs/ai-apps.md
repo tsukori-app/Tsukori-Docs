@@ -7,7 +7,9 @@ AI apps that support MCP, such as Claude Code and Codex, can read your databases
 
 ## Connect an app
 
-1. Open **Settings → AI Apps (MCP)** turn on access, and choose the databases AI apps may read.
+![The AI Apps page with the allowed tools and databases](../../assets/screens/en/settings-mcp.webp)
+
+1. Open **Settings → AI Apps (MCP)**, turn on access, and choose the databases AI apps may read.
 2. Use the button for Claude Code or Codex. For another app, choose **Copy MCP config** and paste it into its MCP settings.
 3. Start a new session in the AI app, and keep Tsukori open while you use it.
 
